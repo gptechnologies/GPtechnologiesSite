@@ -9,40 +9,40 @@ export function ChainIdeasScene() {
     </g>
     <g id="chainideas-sources">
       <g id="chainideas-solana-source" className="ci-outline">
-        <path d="M40 133V177C40 194 134 194 134 177V133" fill="#e5e1d6" />
-        <ellipse cx="87" cy="133" rx="47" ry="17" fill="#d9e5d4" />
+        <path d="M40 133V177C40 194 134 194 134 177V133" fill="#1a344a" />
+        <ellipse cx="87" cy="133" rx="47" ry="17" fill="#1a344a" />
         <ellipse cx="87" cy="133" rx="34" ry="10" fill="none" stroke="#b2c1a6" />
-        <path d="M79 127h24l-5 4H74zM77 135h24l-5 4H72z" fill="#849b82" stroke="none" />
+        <path d="M79 127h24l-5 4H74zM77 135h24l-5 4H72z" fill="#6df5cd" stroke="none" />
       </g>
       <text className="ci-mono" x="87" y="109" fontSize="11" textAnchor="middle">SOLANA</text>
       <g id="chainideas-robinhood-source" className="ci-outline">
-        <path d="M40 257V300C40 317 134 317 134 300V257" fill="#e5e1d6" />
-        <ellipse cx="87" cy="257" rx="47" ry="17" fill="#d9e5d4" />
+        <path d="M40 257V300C40 317 134 317 134 300V257" fill="#1a344a" />
+        <ellipse cx="87" cy="257" rx="47" ry="17" fill="#1a344a" />
         <ellipse cx="87" cy="257" rx="34" ry="10" fill="none" stroke="#b2c1a6" />
-        <path d="M78 264L97 245l12-1-19 26-5-8 9-9z" fill="#849b82" stroke="none" />
+        <path d="M78 264L97 245l12-1-19 26-5-8 9-9z" fill="#6df5cd" stroke="none" />
       </g>
       <text className="ci-mono" x="87" y="333" fontSize="10.5" textAnchor="middle">ROBINHOOD CHAIN</text>
     </g>
     <g id="chainideas-incoming-tokens" className="ci-outline">
       <g id="chainideas-solana-token" className="ci-token">
-        <rect x="166" y="167" width="20" height="27" rx="2" fill="#eee9df" />
+        <rect x="166" y="167" width="20" height="27" rx="2" fill="#1a344a" />
         <path d="M171 176h9M171 183h9" className="ci-fine" fill="none" />
       </g>
       <g id="chainideas-robinhood-token" className="ci-token">
-        <rect x="166" y="247" width="20" height="27" rx="2" fill="#eee9df" />
+        <rect x="166" y="247" width="20" height="27" rx="2" fill="#1a344a" />
         <path d="M171 256h9M171 263h9" className="ci-fine" fill="none" />
       </g>
     </g>
     <g id="chainideas-output-token" className="ci-token">
-      <circle cx="370" cy="211" r="13.5" fill="#f7f5ef" stroke="#bb9974" strokeWidth="1.4" />
-      <circle cx="370" cy="211" r="4.3" fill="#c9926c" />
+      <circle cx="370" cy="211" r="13.5" fill="#1a344a" stroke="#bb9974" strokeWidth="1.4" />
+      <circle cx="370" cy="211" r="4.3" fill="#72b5ff" />
     </g>
     <g id="chainideas-engine">
       <text className="ci-mono" x="274" y="97" fontSize="11" textAnchor="middle">DISCOVERY ENGINE</text>
       <g id="chainideas-engine-body" className="ci-outline">
-        <path d="M213 152L228 143L341 172L326 181Z" fill="#d8cbbb" />
-        <path d="M326 181L341 172V284L326 293Z" fill="#d5c7b4" />
-        <path d="M213 152L326 181V293L213 264Z" fill="#eae5da" />
+        <path d="M213 152L228 143L341 172L326 181Z" fill="#11263b" />
+        <path d="M326 181L341 172V284L326 293Z" fill="#11263b" />
+        <path d="M213 152L326 181V293L213 264Z" fill="#1a344a" />
       </g>
       <g id="chainideas-criteria" transform="matrix(1 .256637 0 1 213 152)">
         <circle cx="19" cy="30" r="7" className="ci-criterion-empty" />
@@ -62,7 +62,7 @@ export function ChainIdeasScene() {
     <g id="chainideas-monitor">
       <text className="ci-mono" x="466" y="97" fontSize="11" textAnchor="middle">QUALIFIED PAIRS</text>
       <g id="chainideas-monitor-case" className="ci-outline">
-        <path d="M399 130L411 122L524 150L512 158Z" fill="#d9cdbd" />
+        <path d="M399 130L411 122L524 150L512 158Z" fill="#1a344a" />
         <path d="M512 158L524 150V294L512 302Z" fill="#d4c5b4" />
         <path d="M399 130L512 158V302L399 274Z" fill="#f2efe8" />
         <path d="M449 288L449 322L468 327L468 293" fill="#dcd1c3" />

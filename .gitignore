@@ -12,3 +12,6 @@ Jai_Mangat_Resume.pdf
 # Playwright / local screenshot output
 output/
 .playwright-cli/
+
+# Local voicemail simulation data
+.voicemail-data/

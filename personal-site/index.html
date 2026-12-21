@@ -1,38 +1,41 @@
 <!doctype html>
 <html lang="en">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#faf9f6" />
-    <link rel="preload" href="/fonts/dm-sans-regular.ttf" as="font" type="font/ttf" crossorigin />
-    <link rel="icon" href="/GPTechnologiesWebsite.png" type="image/png" />
-    <title>GPTechnologies — Projects</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <link rel="canonical" href="https://www.gptechnologies.ai/" />
+    <meta property="og:url" content="https://www.gptechnologies.ai/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://www.gptechnologies.ai/voicemail-social.png" />
+    <meta property="og:image:alt" content="GPTechnologies AI voicemail. Miss the call. Keep the lead." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#06080c" />
+    <title>GPTechnologies | AI Voicemail for Small Businesses</title>
     <meta
       name="description"
-      content="A selection of projects designed and built by GPTechnologies."
+      content="When you can’t pick up, GPTechnologies’ AI assistant answers questions, collects contact details and sends you a clear callback summary."
     />
-    <meta name="author" content="GPTechnologies" />
-    <link rel="canonical" href="https://gptechnologies.ai" />
-
-    <meta property="og:title" content="GPTechnologies — Projects" />
+    <meta property="og:title" content="GPTechnologies | AI Voicemail for Small Businesses" />
     <meta
       property="og:description"
-      content="A selection of projects designed and built by GPTechnologies."
+      content="Miss the call. Keep the lead. See how an AI assistant takes a message for your business."
     />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://gptechnologies.ai" />
-    <meta property="og:image" content="https://gptechnologies.ai/GPTechnologiesWebsite.png" />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="GPTechnologies — Projects" />
-    <meta
-      name="twitter:description"
-      content="A selection of projects designed and built by GPTechnologies."
+    <link
+      rel="preload"
+      href="/fonts/voicemail/DMSans_700Bold.ttf"
+      as="font"
+      type="font/ttf"
+      crossorigin
     />
-    <meta name="twitter:image" content="https://gptechnologies.ai/GPTechnologiesWebsite.png" />
+    <link rel="icon" href="/voicemail.svg" type="image/svg+xml" />
   </head>
   <body>
+    <noscript
+      >Enable JavaScript for the interactive demos, or listen to a sample call.
+      <a href="/calls/auto.mp3">Auto repair</a> · <a href="/calls/home.mp3">Home services</a> ·
+      <a href="/calls/salon.mp3">Hair salon</a></noscript
+    >
     <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+    <script type="module" src="/src/voicemail/main.tsx"></script>
   </body>
 </html>

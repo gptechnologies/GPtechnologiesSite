@@ -1,6 +1,28 @@
 import react from '@vitejs/plugin-react';
-import {defineConfig} from 'vite';
+import { defineConfig, type PreviewServer, type ViteDevServer } from 'vite';
+
+function voicemail(server: ViteDevServer | PreviewServer) {
+  server.middlewares.use((req, res, next) => {
+    const path = req.url?.split('?')[0];
+    if (path === '/work' || path === '/work/') req.url = req.url!.replace(path, '/work.html');
+    if (path === '/voicemail' || path === '/voicemail/') {
+      res.writeHead(302, { Location: '/' + req.url!.slice(path.length) });
+      return res.end();
+    }
+    if (req.url !== '/api/demo-requests') return next();
+    import('./server/preview.mjs')
+      .then(({ handleRequest }) => handleRequest(req, res))
+      .catch(() => {
+        res.statusCode = 503;
+        res.end();
+      });
+  });
+}
 
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    { name: 'voicemail', configureServer: voicemail, configurePreviewServer: voicemail },
+  ],
+  build: { rollupOptions: { input: ['index.html', 'work.html'] } },
 });

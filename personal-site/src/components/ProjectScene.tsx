@@ -254,7 +254,7 @@ function VoiceScene() {
     <g transform="translate(300 265)">
       <rect width="118" height="59" rx="5" className="paper" />
       <path d="M0 17h118M17-5v13M101-5v13" className="fine-line" />
-      <text x="12" y="38" className="svg-title">APPOINTMENT</text>
+      <text x="12" y="38" className="svg-title">CALLBACK</text>
       <path d="M12 47h56" className="paper-lines" />
       <Check x={100} y={41} className="document-check" />
     </g>
@@ -355,7 +355,7 @@ const scenes: Record<string, () => ReactNode> = {
   billing: BillingScene,
 };
 
-export function ProjectScene({ project, index, paused }: { project: Project; index: number; paused: boolean }) {
+export function ProjectScene({ project, paused }: { project: Project; paused: boolean }) {
   const ref = useRef<HTMLElement>(null);
   const [visible, setVisible] = useState(false);
   const [pageVisible, setPageVisible] = useState(true);
@@ -375,11 +375,10 @@ export function ProjectScene({ project, index, paused }: { project: Project; ind
   const Scene = scenes[project.id];
   return (
     <figure ref={ref} className="project-figure" data-playing={visible && pageVisible && !paused}>
-      <div className="figure-heading"><span>Fig. {String(index + 1).padStart(2, '0')}</span><span>{project.figure}</span></div>
       <svg className={'project-scene scene-' + project.id} viewBox="0 0 560 430" role="img" aria-label={project.visualDescription}>
         <Scene />
       </svg>
-      <figcaption><span className="activity-dot" aria-hidden="true" />{project.activity}<span className="illustration-label">Illustration</span></figcaption>
+      <figcaption><span className="activity-dot" aria-hidden="true" />{project.activity}</figcaption>
     </figure>
   );
 }
