@@ -1,0 +1,19 @@
+{
+  "name": "gptechnologies-phone-pilot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.11"
+  },
+  "scripts": {
+    "pilot": "node --env-file=.env setup.mjs",
+    "start": "node --env-file-if-exists=.env server.mjs",
+    "test": "node --test",
+    "report": "node --env-file-if-exists=.env report.mjs"
+  },
+  "dependencies": {
+    "openai": "7.80.0",
+    "ws": "8.23.4"
+  }
+}

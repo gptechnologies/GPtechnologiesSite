@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Phone pilot · GPTechnologies</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font:
+        16px/1.5 system-ui,
+        sans-serif;
+      background: #080c10;
+      color: #f6f8fa;
+      --mint: #73f2cc;
+      --edge: #2b343f;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: auto;
+      max-width: 680px;
+      padding: clamp(18px, 5vw, 44px) 20px 60px;
+    }
+    header,
+    .line {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    header {
+      font-size: 17px;
+      font-weight: 650;
+      padding-bottom: 22px;
+      border-bottom: 1px solid var(--edge);
+    }
+    header b {
+      font-size: 24px;
+      line-height: 1;
+      color: var(--mint);
+      vertical-align: middle;
+      margin-right: 5px;
+    }
+    small {
+      color: var(--mint);
+      font:
+        12px ui-monospace,
+        monospace;
+      letter-spacing: 1.6px;
+      text-transform: uppercase;
+    }
+    h1,
+    h2,
+    p {
+      margin: 0;
+    }
+    h1 {
+      font-size: clamp(34px, 6vw, 46px);
+      letter-spacing: -0.05em;
+      margin-top: 22px;
+    }
+    h2 {
+      font-size: 20px;
+      letter-spacing: -0.03em;
+    }
+    p,
+    summary,
+    li {
+      font-size: 15px;
+      color: #b9c5d1;
+    }
+    p {
+      margin: 6px 0 14px;
+    }
+    a {
+      color: var(--mint);
+      text-underline-offset: 3px;
+    }
+    section,
+    details {
+      margin-top: 18px;
+      background: #10161e;
+      border: 1px solid var(--edge);
+      border-radius: 18px;
+      padding: 22px;
+    }
+    summary {
+      cursor: pointer;
+      color: white;
+      font-weight: 600;
+    }
+    details p {
+      margin-top: 14px;
+    }
+    label {
+      font-size: 14px;
+      display: block;
+      font-weight: 550;
+      margin: 14px 0;
+    }
+    input {
+      font: inherit;
+      font-size: 16px;
+      color: white;
+      width: 100%;
+      padding: 11px;
+      border-radius: 9px;
+      border: 1px solid #415064;
+      background: #090e14;
+      margin-top: 5px;
+    }
+    input[type='checkbox'] {
+      accent-color: var(--mint);
+      width: 18px;
+      height: 18px;
+      flex-shrink: 0;
+      margin: 2px 9px 0 0;
+    }
+    .agree {
+      display: flex;
+      font-weight: 400;
+      color: #d6e0ea;
+    }
+    button {
+      font: inherit;
+      cursor: pointer;
+      font-weight: 650;
+      border: 0;
+      border-radius: 30px;
+      padding: 12px 20px;
+      color: #041812;
+      background: var(--mint);
+    }
+    button:disabled {
+      opacity: 0.5;
+      cursor: wait;
+    }
+    :focus-visible {
+      outline: 2px solid var(--mint);
+      outline-offset: 3px;
+    }
+    #error,
+    #network {
+      color: #ffcc8c;
+    }
+    #error:empty {
+      display: none;
+    }
+    #error {
+      position: sticky;
+      bottom: 15px;
+      background: #2c2114;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    #number {
+      display: block;
+      font-size: 30px;
+      letter-spacing: -0.04em;
+      margin: 10px 0;
+    }
+    #network.good {
+      color: var(--mint);
+    }
+    #webhook {
+      display: block;
+      overflow-wrap: anywhere;
+      margin: 16px 0;
+    }
+    ul {
+      padding: 0;
+      list-style: none;
+    }
+    li {
+      margin-top: 8px;
+    }
+    code {
+      word-wrap: break-word;
+    }
+    @media (min-width: 580px) and (max-height: 850px) {
+      body {
+        padding-top: 18px;
+      }
+      header {
+        padding-bottom: 12px;
+      }
+      h1 {
+        font-size: 35px;
+        margin-top: 10px;
+      }
+      section,
+      details {
+        margin-top: 10px;
+        padding: 15px 20px;
+      }
+      label {
+        margin: 10px 0;
+      }
+      input {
+        padding: 8px;
+      }
+      p {
+        margin: 3px 0 8px;
+      }
+    }
+    [hidden] {
+      display: none !important;
+    }
+  </style>
+  <header>
+    <span><b>✳</b> GPTechnologies</span><small>Private · This Mac</small>
+  </header>
+  <h1>Phone pilot</h1>
+  <div class="line">
+    <p id="network" role="status">Checking the call connection…</p>
+    <button id="retry" hidden>Recheck</button>
+  </div>
+  <section id="update" hidden>
+    <h2>Your tunnel address changed</h2>
+    <p>
+      Replace the URL on the existing Phone Pilot webhook in
+      <a id="openai" target="_blank" rel="noreferrer">OpenAI</a>. Keep the incoming call event and
+      signing secret.
+    </p>
+    <code id="webhook"></code><button id="updated">I saved the new URL</button>
+  </section>
+  <section id="connect" hidden>
+    <div class="line">
+      <h2>Connect a test number</h2>
+      <a href="https://console.twilio.com/" target="_blank" rel="noreferrer">Twilio console ↗</a>
+    </div>
+    <p>
+      Use a voice number you already own in Twilio. This sets up the phone route automatically. Your
+      token is used once and never saved.
+    </p>
+    <form id="twilio" autocomplete="off" method="post">
+      <label
+        >Twilio Account SID<input
+          name="account"
+          required
+          placeholder="AC…"
+          spellcheck="false"
+          maxlength="64"
+      /></label>
+      <label
+        >Twilio Auth Token<input
+          name="token"
+          required
+          type="password"
+          autocomplete="off"
+          maxlength="80"
+      /></label>
+      <label
+        >Dedicated Twilio number<input
+          type="tel"
+          name="number"
+          placeholder="+1 202 555 0142"
+          required
+          maxlength="30"
+      /></label>
+      <label class="agree"
+        ><input type="checkbox" required name="dedicated" />This is an unused test number. Route its
+        incoming calls to the pilot. Twilio and OpenAI usage charges may apply.</label
+      >
+      <button type="submit" disabled>Connect test number</button>
+    </form>
+  </section>
+  <section id="dial" hidden>
+    <h2 id="dialTitle">Your test number</h2>
+    <a id="number"></a>
+    <p>
+      Keep this Mac awake. Call from another phone and ask “How much does it cost?” Then request a
+      demo, correct one digit during read-back and confirm the number. Use fictional details.
+    </p>
+    <h2>Recent calls</h2>
+    <ul id="calls"></ul>
+  </section>
+  <details id="mail" hidden>
+    <summary>Optional · Send callback emails with Resend</summary>
+    <p>
+      Calls work without email. Confirmed requests stay on this Mac. Add a
+      <a href="https://resend.com/api-keys" target="_blank" rel="noreferrer">sending key</a> for
+      gptechnologies.ai to send queued requests under 23 hours old and new requests to your private
+      inbox. The key is saved in the local .env file.
+    </p>
+    <form id="resend" autocomplete="off" method="post">
+      <label
+        >Resend API key<input
+          type="password"
+          name="key"
+          placeholder="re_…"
+          required
+          maxlength="204"
+          autocomplete="off"
+      /></label>
+      <button type="submit">Enable callback emails</button>
+    </form>
+  </details>
+  <p id="mailStatus"></p>
+  <p id="error" role="alert"></p>
+  <script src="/setup.js"></script>
+</html>
