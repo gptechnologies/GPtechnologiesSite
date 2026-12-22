@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Icon } from './Icon';
 import { examples } from './examples';
 
-export function Personalize({ scenario }: { scenario: string }) {
+export function Personalize({ scenario, onDemo }: { scenario: string; onDemo: (name: string) => void }) {
   const sample = examples.find((item) => item.id === scenario) ?? examples[0];
   const [business, setBusiness] = useState('');
   const [request, setRequest] = useState('');
@@ -18,7 +18,9 @@ export function Personalize({ scenario }: { scenario: string }) {
   if (!result)
     return (
       <>
-        <h2 id="dialog-title">Try your own demo</h2>
+        <h2 id="dialog-title" tabIndex={-1}>
+          Try your business name
+        </h2>
         <form
           onSubmit={(e) => {
             e.preventDefault();
@@ -55,14 +57,16 @@ export function Personalize({ scenario }: { scenario: string }) {
             </a>
           </p>
           <button className="solid" type="submit">
-            Preview my call
+            See my example
           </button>
         </form>
       </>
     );
   return (
     <div className="custom-example">
-      <h2 id="dialog-title">Your sample call</h2>
+      <h2 id="dialog-title" tabIndex={-1}>
+        Your sample greeting
+      </h2>
       <div className="line">
         <small>AI assistant</small>
         {greeting}
@@ -72,9 +76,11 @@ export function Personalize({ scenario }: { scenario: string }) {
         {summary}
       </div>
       <p className="privacy">Fictional caller details. No call was placed or message sent.</p>
+      <button className="solid" autoFocus onClick={() => onDemo(business)}>
+        Get my demo
+      </button>
       <button
-        className="solid"
-        autoFocus
+        className="edit"
         onClick={async () => {
           const text = [greeting, summary].join('\n\n');
           try {

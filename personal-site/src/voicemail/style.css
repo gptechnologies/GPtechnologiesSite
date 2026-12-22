@@ -28,7 +28,7 @@
 }
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 72px;
+  scroll-padding-top: 20px;
 }
 body {
   margin: 0;
@@ -106,10 +106,7 @@ nav,
 .outline,
 .bar,
 .barname,
-.replay,
-.result-label,
 .best,
-.assurances > div,
 .foot-links {
   display: flex;
   align-items: center;
@@ -154,15 +151,14 @@ nav,
   transform: rotate(135deg);
 }
 nav {
-  gap: clamp(25px, 3.3vw, 54px);
+  gap: clamp(18px, 2.45vw, 42px);
   font-size: 0.96rem;
   color: #c6c9d2;
-  margin-right: 4vw;
+  margin-right: 1vw;
 }
 nav a:hover,
 .foot-links a:hover,
-.foot-links button:hover,
-.replay:hover {
+.foot-links button:hover {
   color: var(--mint);
 }
 .solid,
@@ -215,7 +211,7 @@ nav a:hover,
   display: grid;
   grid-template-columns: 53% 47%;
   align-items: center;
-  padding: 145px 0 65px;
+  padding: 130px 0 48px;
   min-height: min(85vh, 900px);
 }
 .hero-copy {
@@ -290,7 +286,7 @@ p {
   line-height: 1.6;
 }
 .hero-copy p {
-  max-width: 495px;
+  max-width: 535px;
   font-size: clamp(1.1rem, 1.52vw, 1.33rem);
   letter-spacing: -0.017em;
   text-wrap: pretty;
@@ -394,28 +390,8 @@ p {
   color: #a2adb9;
   font-size: 0.89rem;
 }
-.assurances {
-  border-block: 1px solid var(--edge);
-  display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
-  padding: 31px 0;
-  color: #d1d6df;
-}
-.assurances > div {
-  gap: 13px;
-  justify-content: center;
-  letter-spacing: -0.02em;
-  font-size: clamp(0.92rem, 1.25vw, 1.08rem);
-}
-.assurances > div + div {
-  border-left: 1px solid var(--edge);
-}
-.assurances i {
-  color: var(--mint);
-  font-size: 1.1rem;
-}
 .pad {
-  padding-block: clamp(80px, 9vw, 140px);
+  padding-block: clamp(72px, 7vw, 108px);
 }
 h2 {
   font-size: clamp(2.6rem, 4.9vw, 4.5rem);
@@ -498,13 +474,10 @@ h3 {
   gap: 8px;
 }
 .barname,
-.replay,
-.best,
-.result-label {
+.best {
   gap: 9px;
 }
 .barname i,
-.result-label,
 .best i {
   color: var(--mint);
 }
@@ -512,14 +485,6 @@ h3 {
   font-size: 1rem;
   letter-spacing: -0.03em;
   font-weight: 700;
-}
-.replay {
-  font-size: 0.89rem;
-  color: #c1c8d1;
-  min-height: 44px;
-}
-.replay svg {
-  width: 1em;
 }
 .received {
   display: grid;
@@ -552,12 +517,11 @@ h3 {
 .sms-copy {
   padding: 24px;
 }
-.result-label,
 .best {
   font-size: 0.94rem;
 }
 .sms h3 {
-  margin: 16px 0 4px;
+  margin: 0 0 4px;
 }
 .sms p {
   margin: 15px 0 20px;
@@ -594,14 +558,6 @@ h3 {
 }
 .caller small {
   color: #8bdec3;
-}
-.playing .line,
-.playing .sms {
-  animation: enter 0.6s var(--ease) backwards;
-  animation-delay: var(--delay);
-}
-.playing .sms {
-  --delay: 3.7s;
 }
 .faq {
   display: grid;
@@ -916,18 +872,6 @@ label small {
   .hero-copy .label {
     font-size: 0.78rem;
   }
-  .assurances {
-    padding: 21px 0;
-    gap: 0;
-  }
-  .assurances > div {
-    flex-direction: column;
-    text-align: center;
-    padding: 0 10px;
-    gap: 9px;
-    font-size: 0.9rem;
-    line-height: 1.4;
-  }
   .steps {
     gap: 34px;
     margin-top: 43px;
@@ -1029,10 +973,6 @@ label small {
   .bars i {
     width: 3px;
   }
-  .assurances > div {
-    font-size: 0.83rem;
-    padding: 0 7px;
-  }
   .tabs {
     gap: 6px;
     margin-top: 26px;
@@ -1067,9 +1007,6 @@ label small {
   }
   .received {
     padding: 22px 13px;
-  }
-  .replay {
-    gap: 5px;
   }
   .questions summary {
     font-size: 1.07rem;
@@ -1148,8 +1085,7 @@ h1 span {
   border-radius: 50%;
   background: #06080c55;
 }
-.motion:hover,
-.assurances a:hover {
+.motion:hover {
   color: var(--mint);
   border-color: currentColor;
 }
@@ -1161,23 +1097,6 @@ h1 span {
 }
 .intro:has(.fallback) .motion {
   display: none;
-}
-.transcripts {
-  display: grid;
-}
-.transcripts > div,
-.sms {
-  grid-area: 1 / 1;
-}
-.transcripts > [aria-hidden='true'],
-.sms[aria-hidden='true'],
-.waiting .line,
-.waiting .sms {
-  visibility: hidden;
-}
-.transcripts > [aria-hidden='true'] .line,
-.playing .sms[aria-hidden='true'] {
-  animation: none;
 }
 dialog .feedback {
   color: #ffb7aa;
@@ -1229,17 +1148,9 @@ dialog small {
   .actions > * {
     padding-inline: 9px;
   }
-  .assurances > div {
-    font-size: 0.78rem;
-    padding: 0 4px;
-  }
   .tabs button {
     font-size: 0.78rem;
     padding: 9px 7px;
-  }
-  .barname,
-  .replay {
-    font-size: 0.83rem;
   }
   .sms .bar {
     padding: 0 12px;
@@ -1273,10 +1184,6 @@ dialog small {
 @media (prefers-reduced-motion: reduce) {
   .motion {
     display: none;
-  }
-  .waiting .line,
-  .waiting .sms[aria-hidden='false'] {
-    visibility: inherit;
   }
 }
 @media (forced-colors: active) {
@@ -1422,8 +1329,402 @@ dialog small {
   min-height: 44px;
   color: var(--mint);
 }
-@media (min-width:851px) and (max-width:1000px){
- nav{gap:18px;margin-right:0;font-size:.9rem}
- .nav .request{padding:0 16px}
+@media (min-width: 851px) and (max-width: 1000px) {
+  nav {
+    gap: 18px;
+    margin-right: 0;
+    font-size: 0.9rem;
+  }
+  .nav .request {
+    padding: 0 16px;
+  }
 }
-dialog small a {color:var(--mint)}
+
+/* The proof and the price are both reachable from the first screen. */
+.hero h1 {
+  font-size: min(4.74vw, 4.12rem);
+  letter-spacing: -0.063em;
+  line-height: 1.09;
+}
+.hero-copy p,
+.included p,
+.steps p,
+.questions p,
+.end p {
+  color: #c1c8d2;
+}
+.hero-copy p {
+  max-width: 27em;
+}
+.solid:active,
+.outline:active {
+  transform: translateY(1px);
+}
+.demo .tabs button {
+  min-height: 46px;
+}
+.caption {
+  min-height: 9.2rem;
+  display: grid;
+  align-items: center;
+}
+.caption .line {
+  font-size: 1.08rem;
+  animation: enter 0.24s var(--ease);
+  margin: 12px 0 20px;
+}
+.caption .caller {
+  justify-self: end;
+}
+.call-grid details {
+  border-top: 1px solid var(--edge);
+  border-bottom: 0;
+}
+.call-grid summary {
+  padding: 14px 0;
+  font-size: 1rem;
+  font-weight: 700;
+  gap: 8px;
+}
+.call-grid summary:after {
+  font-size: 1.25rem;
+}
+summary:hover,
+.questions a,
+.direct:hover,
+dialog small a {
+  color: var(--mint);
+}
+.transcript .line:last-child {
+  margin-bottom: 20px;
+}
+.compare audio {
+  width: 100%;
+  display: block;
+  margin: 0 0 18px;
+}
+.compare p {
+  padding: 0 0 10px;
+}
+.compare p:first-of-type {
+  color: var(--ink);
+}
+.sms details {
+  margin-inline: 24px;
+}
+.sms details summary {
+  padding-block: 18px;
+}
+.sms details p {
+  padding: 0;
+  margin: 0 0 16px;
+}
+.sms details p:last-child {
+  color: var(--muted);
+  font-size: 0.93rem;
+}
+.conversation,
+.received,
+.sms {
+  min-width: 0;
+}
+.demo .listen {
+  font-size: 1rem;
+}
+.demo .time {
+  font-size: 0.86rem;
+}
+.pricing {
+  background: radial-gradient(ellipse at 15% 100%, #0e373688, transparent 62%), #0b1016;
+  border-block: 1px solid var(--edge);
+}
+.pricing .wrap {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+}
+.pricing h2 {
+  color: var(--mint);
+  font-size: clamp(4rem, 7.3vw, 6.6rem);
+  font-variant-numeric: tabular-nums;
+}
+.pricing h2 span {
+  color: var(--ink);
+  font-size: 0.42em;
+  letter-spacing: -0.045em;
+}
+.pricing .setup {
+  margin: 14px 0 27px;
+  font-size: 1.2rem;
+  letter-spacing: -0.025em;
+  color: var(--ink);
+}
+.included h3 {
+  margin: 0 0 14px;
+}
+.included .job-value {
+  margin-top: 14px;
+  color: var(--ink);
+}
+.included p {
+  font-size: 1.1rem;
+}
+.included details {
+  margin-top: 24px;
+  border-top: 1px solid var(--edge);
+}
+.included strong {
+  color: var(--mint);
+}
+.dollars {
+  position: relative;
+  max-width: 10rem;
+}
+.dollars span {
+  position: absolute;
+  left: 14px;
+  top: 13px;
+  color: var(--muted);
+}
+.dollars input {
+  padding-left: 30px;
+}
+#contact p {
+  max-width: 28em;
+  text-wrap: pretty;
+}
+.direct {
+  display: inline-block;
+  margin-top: 22px;
+  color: #d1ddd9;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+@media (max-width: 850px) {
+  html:has(.sales-header) {
+    scroll-padding-top: 86px;
+  }
+  .sales-header {
+    position: fixed;
+    background: #06080cee;
+    backdrop-filter: blur(16px);
+  }
+  .hero {
+    padding-top: 110px;
+  }
+  .hero h1 {
+    font-size: min(9.05vw, 3.9rem);
+    margin-block: 17px;
+  }
+  .hero-copy p {
+    max-width: 26em;
+  }
+  .scene {
+    width: min(85%, 380px);
+    margin-block: 12px 25px;
+  }
+  .notification {
+    width: min(112%, 365px);
+  }
+  .call-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .caption {
+    min-height: 8rem;
+  }
+  .caption .line {
+    max-width: 100%;
+    font-size: 1rem;
+  }
+  .pricing .wrap {
+    grid-template-columns: 1fr;
+    gap: 36px;
+  }
+  .pricing .setup {
+    font-size: 1.1rem;
+    margin: 12px 0 20px;
+  }
+  .pricing .solid {
+    min-height: 50px;
+  }
+  .demo .wrap {
+    max-width: 610px;
+  }
+  .pad {
+    padding-block: 60px;
+  }
+  .steps {
+    margin-top: 32px;
+    gap: 27px;
+  }
+  .steps h3 {
+    margin: 10px 0 6px;
+  }
+  .steps p {
+    max-width: 32em;
+  }
+  .step-icon {
+    font-size: 1.2rem;
+  }
+  .end .direct {
+    font-size: 1rem;
+  }
+  .nav .request {
+    min-height: 42px;
+    font-size: 0.9rem;
+    padding-inline: 12px;
+  }
+  .menu {
+    min-height: 44px;
+    align-content: center;
+  }
+}
+@media (max-width: 520px) {
+  .hero {
+    padding: 103px 0 33px;
+  }
+  .hero-copy p {
+    max-width: 22em;
+    font-size: 1.07rem;
+  }
+  .hero-copy .actions {
+    margin-top: 21px;
+  }
+  .actions > * {
+    font-size: 0.96rem;
+  }
+  .demo .tabs {
+    display: grid;
+    grid-template-columns: auto auto auto auto;
+    gap: 5px;
+    margin: 20px 0 14px;
+  }
+  .demo .tabs button {
+    font-size: 0.91rem;
+    letter-spacing: -0.02em;
+    padding-inline: 3px;
+  }
+  .demo h2 {
+    font-size: clamp(1.6rem, 7.15vw, 2.3rem);
+    margin-top: 10px;
+  }
+  .demo .bar {
+    min-height: 50px;
+  }
+  .demo .barname {
+    font-size: 1rem;
+  }
+  .demo .time {
+    font-size: 0.75rem;
+  }
+  .demo .listen {
+    font-size: 0.95rem;
+  }
+  .demo .received {
+    padding: 15px 12px;
+  }
+  .demo .sms {
+    border-radius: 16px;
+  }
+  .demo .sms details {
+    margin-inline: 17px;
+  }
+  .demo .sms-copy {
+    padding: 15px 17px;
+  }
+  .demo .sms-copy p {
+    margin: 10px 0 12px;
+    line-height: 1.45;
+  }
+  .demo .best {
+    padding-top: 10px;
+  }
+  .demo .conversation {
+    padding-bottom: 4px;
+  }
+  .demo .line {
+    font-size: 1rem;
+  }
+  .call-grid summary {
+    padding: 12px 0;
+  }
+  .caption {
+    min-height: 8.6rem;
+  }
+  .caption .line {
+    margin: 5px 0 12px;
+  }
+  .demo .sample-foot {
+    justify-content: center;
+  }
+  .demo .sample-foot p {
+    text-align: center;
+  }
+  .pricing h2 {
+    margin-top: 12px;
+  }
+  .pricing .setup {
+    font-size: 1.04rem;
+  }
+}
+@media (max-width: 380px) {
+  .demo .tabs button {
+    font-size: 0.82rem;
+  }
+  .hero .actions > * {
+    width: auto;
+    font-size: 0.9rem;
+  }
+  .nav .request {
+    font-size: 0.82rem;
+  }
+  .caption {
+    min-height: 10rem;
+  }
+  .call-grid summary {
+    font-size: 0.93rem;
+  }
+  .demo .time {
+    font-size: 0.7rem;
+  }
+}
+.contact-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 12px;
+  margin-top: 12px;
+  font-size: 0.94rem;
+}
+.contact-options p {
+  margin: 0;
+  text-align: center;
+  font-size: 0.92rem;
+}
+.contact-options a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.contact-options button {
+  color: var(--mint);
+  min-height: 44px;
+}
+dialog .privacy {
+  font-size: 0.93rem;
+}
+dialog label {
+  font-size: 1rem;
+}
+dialog label small {
+  display: inline;
+}
+dialog h2:focus {
+  outline: none;
+}
+.edit {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+}

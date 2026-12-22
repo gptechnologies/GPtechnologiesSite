@@ -57,12 +57,12 @@ export function Scene() {
         </div>
         <div className="notice-copy">
           <div className="notice-head">
-            New lead captured <small>Just now</small>
+            Missed call <small>Example text</small>
           </div>
           <div className="person">
-            Maya Chen <span>·</span> Brake replacement
+            Chris Ortiz <span>·</span> Sink leak in Albany
           </div>
-          <div className="calltime">Call back today after 3 PM</div>
+          <div className="calltime">Call this morning · (518) 555-0186</div>
         </div>
       </div>
     </div>

@@ -1,11 +1,14 @@
 import { Header, Footer } from '../SiteChrome';
-import { StrictMode, useEffect, useState } from 'react';
+import { StrictMode, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Icon } from './Icon';
 import { Scene } from './Scene';
+import type { Player } from './CallPlayer';
 import { Samples } from './Samples';
 import { DemoDialog } from './DemoDialog';
+import { Pricing } from './Pricing';
 import { examples } from './examples';
+import { demoEmail } from './config';
 import './style.css';
 
 // Fragments do not reach Vercel. Preserve links shared before the homepage moved.
@@ -29,20 +32,28 @@ function Voicemail() {
       examples.findIndex((example) => example.id === id),
     );
   });
-  const [playback, setPlayback] = useState(0);
   const [source, setSource] = useState('');
-  useEffect(() => {
-    if (source) document.querySelector('audio')?.pause();
-  }, [source]);
-  function select(index: number) {
-    if (index !== selected) {
-      const url = new URL(location.href);
-      url.searchParams.set('demo', examples[index].id);
-      history.replaceState(null, '', url);
-    }
-    setSelected(index);
-    setPlayback((n) => n + 1);
+  const player = useRef<Player>(null);
+  const sample = examples[selected];
+
+  function request(from: string) {
+    document.querySelectorAll('audio').forEach((audio) => audio.pause());
+    setSource(from);
   }
+
+  function listen() {
+    // Play within the original tap, including on browsers that restrict autoplay.
+    player.current?.listen();
+    document.getElementById('example')?.scrollIntoView();
+  }
+
+  function select(index: number) {
+    const url = new URL(location.href);
+    url.searchParams.set('demo', examples[index].id);
+    history.replaceState(null, '', url);
+    setSelected(index);
+  }
+
   useEffect(() => {
     const observer = new IntersectionObserver(
       (entries) => {
@@ -63,7 +74,7 @@ function Voicemail() {
   }, []);
   return (
     <>
-      <Header onDemo={() => setSource('header')} />
+      <Header onDemo={() => request('header')} />
       <main id="top">
         <section className="intro">
           <div className="wrap hero">
@@ -76,96 +87,75 @@ function Voicemail() {
                   <b></b>
                   <b></b>
                 </span>
-                AI voicemail
+                Voicemail replacement
               </div>
               <h1>
-                Miss the call.
+                You hate voicemail.
                 <br />
-                <span>Keep the lead.</span>
+                <span>So do your customers.</span>
               </h1>
               <p>
-                When you can’t pick up, your AI assistant answers instead of voicemail. It finds out what
-                the caller needs and texts you the details.
+                Keep your number. When you can’t pick up, our AI answers instead of voicemail. You get a
+                text with the caller’s name, number and what they need.
               </p>
               <div className="actions">
-                <button className="solid" onClick={() => setSource('hero')}>
-                  <Icon name="phone" />
-                  Request a demo
+                <button className="solid" onClick={listen}>
+                  <Icon name="play" /> Hear a call · {Math.round(sample.duration)} sec
                 </button>
-                <a className="outline" href="#example" onClick={() => select(selected)}>
-                  <Icon name="play" />
-                  See it in action
+                <a className="outline" href="#pricing">
+                  See pricing
                 </a>
               </div>
             </div>
             <Scene />
           </div>
         </section>
-        <div className="wrap assurances">
-          <div>
-            <Icon name="number" />
-            <a
-              href="#compatibility"
-              onClick={() => {
-                (document.getElementById('compatibility') as HTMLDetailsElement).open = true;
-              }}
-            >
-              Keep your business number
-            </a>
-          </div>
-          <div>
-            <Icon name="moon" />
-            Cover after-hours calls
-          </div>
-          <div>
-            <Icon name="message" />
-            Get a text after each call
-          </div>
-        </div>
+        <Samples
+          player={player}
+          personalize={() => request('personalize')}
+          selected={selected}
+          select={select}
+        />
         <section id="how" className="wrap pad appear">
           <div className="label">How it works</div>
-          <h2>Skip the beep.</h2>
+          <h2>Your phone still rings first.</h2>
           <div className="steps">
             <article>
               <div className="step-icon">
                 <Icon name="ring" />
               </div>
-              <h3>Your phone rings.</h3>
+              <h3>Pick up as usual.</h3>
               <p>
-                Pick up as usual. If you’re with a customer or closed for the day, the call goes to your
-                assistant.
+                Busy on a job? Only calls that would have gone to voicemail get passed to the assistant,
+                even after hours.
               </p>
             </article>
             <article>
               <div className="step-icon">
                 <Icon name="sound" />
               </div>
-              <h3>Your assistant answers.</h3>
+              <h3>Your caller gets an answer.</h3>
               <p>
-                It introduces itself, answers questions using details you’ve approved and asks what you
-                need to know.
+                The assistant says it’s AI, answers questions like “Do you cover my town?” and asks
+                what’s wrong.
               </p>
             </article>
             <article>
               <div className="step-icon">
-                <Icon name="file" />
+                <Icon name="message" />
               </div>
-              <h3>You get the details.</h3>
+              <h3>Call back prepared.</h3>
               <p>
-                See who called, what they need and when to call back, without listening to a recording.
+                You get the job details by text. Your caller can ask for a confirmation too. No
+                recordings to replay or new app to check.
               </p>
             </article>
           </div>
         </section>
-        <Samples
-          personalize={() => setSource('personalize')}
-          selected={selected}
-          select={select}
-          playback={playback}
-        />
+        <Pricing onDemo={() => request('pricing')} />
         <section className="wrap pad faq appear" id="faq">
           <div>
-            <div className="label">FAQ</div>
+            <div className="label">Common questions</div>
             <h2>
               Before you <br />
               switch over.
@@ -173,59 +163,72 @@ function Voicemail() {
           </div>
           <div className="questions">
             <details id="compatibility">
-              <summary>Can I keep my current phone number?</summary>
+              <summary>Can I keep my number and phone company?</summary>
               <p>
-                Yes, if your provider supports conditional call forwarding. We check that first, then
-                test how calls route when your team is busy or unavailable.
+                Yes, if your provider can forward unanswered calls. We check that with you first and test
+                a missed call before switching over. Your customers keep dialing the same number.
               </p>
             </details>
             <details>
-              <summary>Will it pick up before my team does?</summary>
+              <summary>Will it jump in before I can answer?</summary>
               <p>
-                You decide when the assistant takes over. For missed calls, your team gets the first
-                chance to answer. We can also configure after-hours coverage on compatible phone systems.
+                No. Your phone rings as usual. The assistant only gets the calls your phone system
+                forwards when you don’t pick up.
               </p>
             </details>
             <details>
-              <summary>What can the assistant tell customers?</summary>
+              <summary>What if my customer just wants a person?</summary>
               <p>
-                We build its answers around your approved hours, location, services and common questions.
-                If a caller needs a custom quote or a confirmed appointment, the assistant collects the
-                request for your team.
+                The greeting makes it clear they’re talking to AI. They can leave their name, number and
+                a short message for you to call back.
               </p>
             </details>
             <details>
-              <summary>Do callers know they’re speaking with AI?</summary>
-              <p>Yes. The greeting identifies the assistant as AI and explains how it can help.</p>
+              <summary>Can it quote a job or promise a visit?</summary>
+              <p>
+                No. You approve the answers about your hours, services and service area. You decide the
+                price and when you can get there.
+              </p>
             </details>
             <details>
-              <summary>Do I need another app?</summary>
+              <summary>What about urgent calls?</summary>
               <p>
-                No. You can receive the caller’s details by text or email. We’ll agree on the format and
-                who gets each summary during setup.
+                A text still needs someone to read it. Keep your existing emergency or on-call line in
+                place. We’ll go over which calls should go straight to a person.
+              </p>
+            </details>
+            <details>
+              <summary>Who sets it up and changes my hours?</summary>
+              <p>
+                We set up the greeting and questions with you. If your hours or services change,{' '}
+                <a href={'mailto:' + demoEmail}>email us</a> and we’ll update them. You don’t have to
+                learn any software.
               </p>
             </details>
           </div>
         </section>
-        <section className="end appear">
+        <section className="end appear" id="contact">
           <div className="wrap">
             <h2>
-              What will your next
+              Ready to retire
               <br />
-              caller hear?
+              your voicemail?
             </h2>
-            <p>Try a demo built around your own business.</p>
-            <button className="solid" onClick={() => setSource('closing')}>
-              <Icon name="phone" />
-              Request a demo
+            <p>
+              I’m Jai. Tell me what your customers usually ask. I’ll show you how a missed call would
+              sound at your shop.
+            </p>
+            <button className="solid" onClick={() => request('closing')}>
+              <Icon name="phone" /> Get my demo
             </button>
+            <a className="direct" href={'mailto:' + demoEmail}>
+              {demoEmail}
+            </a>
           </div>
         </section>
       </main>
       <Footer />
-      {source && (
-        <DemoDialog source={source} scenario={examples[selected].id} close={() => setSource('')} />
-      )}
+      {source && <DemoDialog source={source} scenario={sample.id} close={() => setSource('')} />}
     </>
   );
 }

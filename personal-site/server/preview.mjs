@@ -2,8 +2,8 @@ import { openStore, saveRequest } from './store.mjs';
 import { validate } from '../src/voicemail/validation.js';
 
 const limit = 8192;
-const sources = ['header', 'hero', 'sample', 'closing', 'footer'];
-const scenarios = ['auto', 'home', 'salon'];
+const sources = ['header', 'hero', 'sample', 'closing', 'footer', 'pricing'];
+const scenarios = ['auto', 'home', 'salon', 'heat'];
 const allowed = ['business', 'email', 'topic', 'source', 'scenario', 'website'];
 const loopback = ['127.0.0.1', '::1', '::ffff:127.0.0.1'];
 

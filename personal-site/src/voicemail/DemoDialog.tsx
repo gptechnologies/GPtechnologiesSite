@@ -1,3 +1,4 @@
+import { mark } from './funnel';
 import { demoEmail, localIntake } from './config';
 import { Personalize } from './Personalize';
 import { useEffect, useRef, useState, type FormEvent } from 'react';
@@ -20,51 +21,78 @@ export function DemoDialog({
   const [busy, setBusy] = useState(false);
   const [saved, setSaved] = useState('');
   const [draft, setDraft] = useState('');
-  const [copied, setCopied] = useState(false);
+  const [copied, setCopied] = useState('');
+  const [preview, setPreview] = useState(source === 'personalize');
+  const [business, setBusiness] = useState('');
+  const [phone, setPhone] = useState('');
   const local = localIntake;
+  const [direct, setDirect] = useState(
+    local || (import.meta.env.PROD && import.meta.env.VITE_DEMO_INTAKE === 'enabled'),
+  );
 
   useEffect(() => {
     const el = dialog.current!;
     const opener = document.activeElement;
     el.showModal();
-    el.querySelector('input')?.focus();
+
     return () => {
       el.close();
-      if (opener instanceof HTMLElement) opener.focus();
+      if (opener instanceof HTMLElement) opener.focus({ preventScroll: true });
     };
   }, []);
+
+  useEffect(() => {
+    dialog.current?.querySelector<HTMLElement>('#dialog-title')?.focus();
+    if (!preview) mark('demo_opened');
+  }, [preview]);
+
+  function compose() {
+    mark('email_draft_requested');
+    const message = [
+      'Hi Jai,',
+      'I’d like to try a voicemail demo' + (business.trim() ? ' for ' + business.trim() : '') + '.',
+      phone.trim() ? 'Please call me at ' + phone.trim() + '.' : 'Please email me to set up a time.',
+    ].join('\n\n');
+    setDraft(message);
+    setCopied('');
+    location.href =
+      'mailto:' + demoEmail + '?subject=Voicemail%20demo&body=' + encodeURIComponent(message);
+  }
+
+  async function copy(value: string) {
+    try {
+      await navigator.clipboard.writeText(value);
+      if (value === demoEmail) mark('address_copied');
+      setCopied(value);
+    } catch {
+      window.prompt('Copy this text', value);
+    }
+  }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (busy) return;
     const form = event.currentTarget;
     const fields = Object.fromEntries(new FormData(form)) as Fields;
-    const { business, email, topic } = fields;
-    const issues = validate({ business, email, topic });
+    const topic = phone.trim() ? 'Please call me at ' + phone.trim() : 'Please reply by email.';
+    const issues = direct ? validate({ business, email: fields.email, topic }) : {};
+    if (phone.trim() && (!/^[+\d(). -]+$/.test(phone) || !/^\d{7,15}$/.test(phone.replace(/\D/g, ''))))
+      issues.phone = 'Check the phone number, including the area code.';
     setErrors(issues);
     const invalid = Object.keys(issues)[0];
     if (invalid) {
       (form.elements.namedItem(invalid) as HTMLElement).focus();
       return;
     }
-    if (!local) {
-      const details = [
-        'I’d like an AI voicemail demo for ' + business.trim() + '.',
-        'Contact me at ' + email.trim() + '.',
-        topic.trim(),
-      ].filter(Boolean);
-      setDraft(details.join('\n\n'));
-      setCopied(false);
-      location.href =
-        'mailto:' +
-        demoEmail +
-        '?subject=' +
-        encodeURIComponent('AI voicemail demo request') +
-        '&body=' +
-        encodeURIComponent(details.join('\n\n'));
-      return;
-    }
-    const body = JSON.stringify({ ...fields, source, scenario });
+    if (!direct) return compose();
+    const body = JSON.stringify({
+      business,
+      email: fields.email,
+      topic,
+      website: fields.website,
+      source,
+      scenario,
+    });
     if (attempt.current.body !== body) attempt.current = { body, key: crypto.randomUUID() };
     setBusy(true);
     try {
@@ -75,7 +103,7 @@ export function DemoDialog({
         signal: AbortSignal.timeout(10000),
       });
       if (response.status === 429) {
-        setErrors({ form: `Please try again in ${response.headers.get('Retry-After') || 60} seconds.` });
+        setErrors({ form: 'Please wait a minute or email me directly.' });
         return;
       }
       const data = await response.json();
@@ -83,10 +111,17 @@ export function DemoDialog({
         setErrors(data.errors);
         return;
       }
-      if (!response.ok || !data.id || data.status !== 'received' || !data.preview) throw new Error();
+      if (!response.ok || !data.id || data.status !== 'received' || data.preview !== local)
+        throw new Error();
+      mark('request_accepted');
       setSaved(data.id);
     } catch {
-      setErrors({ form: 'Couldn’t confirm your request. Check the local server and try again.' });
+      if (!local) setDirect(false);
+      setErrors({
+        form: local
+          ? 'Check the local server and try again.'
+          : 'I couldn’t confirm your request. Please send it by email instead.',
+      });
     } finally {
       setBusy(false);
     }
@@ -110,18 +145,30 @@ export function DemoDialog({
         <Icon name="x" />
       </button>
       <div className="label">GPTechnologies</div>
-      {source === 'personalize' ? (
-        <Personalize scenario={scenario} />
+      {preview ? (
+        <Personalize
+          scenario={scenario}
+          onDemo={(name) => {
+            setBusiness(name);
+            setPreview(false);
+          }}
+        />
       ) : (
         <>
-          <h2 id="dialog-title">{saved ? 'Test request saved' : 'Your custom demo'}</h2>
+          <h2 tabIndex={-1} id="dialog-title">
+            {saved ? (local ? 'Test request saved' : 'Thanks for reaching out.') : 'Your 10‑minute demo'}
+          </h2>
           {saved ? (
             <div role="status">
-              <p>Saved on this computer only. No email or text was sent.</p>
+              <p>
+                {local
+                  ? 'Saved on this computer only. No email or text was sent.'
+                  : 'I’ll be in touch to set up a time to walk through a missed call at your business.'}
+              </p>
               <button className="solid" onClick={close} autoFocus>
                 Done
               </button>
-              <small>Request ID {saved}</small>
+              {local && <small>Request ID {saved}</small>}
             </div>
           ) : (
             <form
@@ -133,15 +180,20 @@ export function DemoDialog({
                 if (errors[name] || errors.form) setErrors({ ...errors, [name]: '', form: '' });
               }}
             >
-              <p>What should your assistant know about your business?</p>
+              <p>
+                I’m Jai. I’ll show you what a caller would hear and check if your phone line works with
+                the service.
+              </p>
               <label>
-                Business name
+                Business name {!direct && <small>Optional</small>}
                 <input
-                  required
+                  required={direct}
                   name="business"
                   readOnly={busy}
+                  value={business}
+                  onChange={(e) => setBusiness(e.target.value)}
                   autoComplete="organization"
-                  placeholder="Hudson Auto Repair"
+                  placeholder="Oak Plumbing"
                   maxLength={100}
                   aria-invalid={!!errors.business}
                   aria-describedby="business-error"
@@ -150,37 +202,44 @@ export function DemoDialog({
               <span className="feedback" id="business-error" role="alert">
                 {errors.business}
               </span>
+              {direct && (
+                <>
+                  <label>
+                    Email
+                    <input
+                      type="email"
+                      name="email"
+                      readOnly={busy}
+                      autoComplete="email"
+                      placeholder="you@example.com"
+                      required
+                      maxLength={254}
+                      aria-invalid={!!errors.email}
+                      aria-describedby="email-error"
+                    />
+                  </label>
+                  <span className="feedback" id="email-error" role="alert">
+                    {errors.email}
+                  </span>
+                </>
+              )}
               <label>
-                Work email
+                Call me at <small>Optional</small>
                 <input
-                  type="email"
-                  name="email"
+                  name="phone"
+                  type="tel"
                   readOnly={busy}
-                  autoComplete="email"
-                  placeholder="you@company.com"
-                  required
-                  maxLength={254}
-                  aria-invalid={!!errors.email}
-                  aria-describedby="email-error"
+                  autoComplete="tel"
+                  maxLength={28}
+                  placeholder="(518) 555-0123"
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  aria-invalid={!!errors.phone}
+                  aria-describedby="phone-error"
                 />
               </label>
-              <span className="feedback" id="email-error" role="alert">
-                {errors.email}
-              </span>
-              <label>
-                What do people call about? <small>Optional</small>
-                <textarea
-                  name="topic"
-                  readOnly={busy}
-                  rows={3}
-                  placeholder="Quotes, availability, service questions…"
-                  maxLength={500}
-                  aria-invalid={!!errors.topic}
-                  aria-describedby="topic-error"
-                />
-              </label>
-              <span className="feedback" id="topic-error" role="alert">
-                {errors.topic}
+              <span className="feedback" id="phone-error" role="alert">
+                {errors.phone}
               </span>
               <label className="trap" aria-hidden="true">
                 Leave empty
@@ -188,8 +247,10 @@ export function DemoDialog({
               </label>
               <p className="privacy">
                 {local
-                  ? 'Local preview. Use test details only. No messages will be sent.'
-                  : 'Review and send your request in your email app. Leave out sensitive details.'}{' '}
+                  ? 'Local preview. Use test details only.'
+                  : direct
+                    ? 'I’ll use these details to arrange your demo.'
+                    : 'We’ll open a draft. Just tap Send in your email app.'}{' '}
                 <a href="/voicemail-privacy.html" target="_blank" rel="noopener">
                   Privacy
                 </a>
@@ -200,28 +261,25 @@ export function DemoDialog({
                 </p>
               )}
               <button className="solid" type="submit" disabled={busy}>
-                {busy ? 'Saving…' : local ? 'Request a demo' : 'Open email app'}
+                {busy ? 'Sending…' : direct ? 'Request my demo' : 'Email Jai for a demo'}
               </button>
               {!local && (
-                <small>
-                  Or email <a href={'mailto:' + demoEmail}>{demoEmail}</a>
-                </small>
-              )}
-              {draft && (
-                <button
-                  type="button"
-                  className="edit"
-                  onClick={async () => {
-                    try {
-                      await navigator.clipboard.writeText(draft);
-                      setCopied(true);
-                    } catch {
-                      window.prompt('Copy your request', draft);
-                    }
-                  }}
-                >
-                  {copied ? 'Request copied' : 'No email app? Copy your request'}
-                </button>
+                <div className="contact-options">
+                  {draft && (
+                    <p role="status">
+                      No email app? Copy the address and message into your usual email.
+                    </p>
+                  )}
+                  <a href={'mailto:' + demoEmail}>{demoEmail}</a>
+                  <button type="button" onClick={() => copy(demoEmail)}>
+                    {copied === demoEmail ? 'Copied' : 'Copy'}
+                  </button>
+                  {draft && (
+                    <button type="button" className="edit" onClick={() => copy(draft)}>
+                      {copied === draft ? 'Copied' : 'Copy message'}
+                    </button>
+                  )}
+                </div>
               )}
             </form>
           )}

@@ -37,17 +37,18 @@ export function Header({ onDemo, work = false }: { onDemo: () => void; work?: bo
   }, [menu]);
 
   return (
-    <header>
+    <header className={work ? '' : 'sales-header'}>
       <div className="wrap nav">
         <Brand />
         <nav id="links" className={menu ? 'open' : ''}>
-          <a href="/#how">How it works</a>
           <a href="/#example">Sample calls</a>
+          <a href="/#how">How it works</a>
+          <a href="/#pricing">Pricing</a>
           <a href="/#faq">FAQ</a>
           {work ? <a href="/">AI voicemail</a> : <a href="/work">Our work</a>}
         </nav>
         <button className="outline request" onClick={onDemo}>
-          Request a demo
+          Get my demo
         </button>
         <button
           className="menu"
