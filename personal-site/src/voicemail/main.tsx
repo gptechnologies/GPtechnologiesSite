@@ -1,4 +1,5 @@
 import { Header, Footer } from '../SiteChrome';
+import { InstantDemo, useInstantDemo } from '../instant-demo/InstantDemo';
 import { StrictMode, useEffect, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { Icon } from './Icon';
@@ -33,6 +34,7 @@ function Voicemail() {
     );
   });
   const [source, setSource] = useState('');
+  const instantDemo = useInstantDemo();
   const player = useRef<Player>(null);
   const sample = examples[selected];
 
@@ -74,7 +76,7 @@ function Voicemail() {
   }, []);
   return (
     <>
-      <Header onDemo={() => request('header')} />
+      <Header onDemo={instantDemo.enter} />
       <main id="top">
         <section className="intro">
           <div className="wrap hero">
@@ -107,7 +109,7 @@ function Voicemail() {
                 </a>
               </div>
             </div>
-            <Scene />
+            <Scene suspended={instantDemo.open} />
           </div>
         </section>
         <Samples
@@ -228,6 +230,7 @@ function Voicemail() {
         </section>
       </main>
       <Footer />
+      {instantDemo.open && <InstantDemo close={instantDemo.close} />}
       {source && <DemoDialog source={source} scenario={sample.id} close={() => setSource('')} />}
     </>
   );

@@ -47,8 +47,13 @@ export function Header({ onDemo, work = false }: { onDemo: () => void; work?: bo
           <a href="/#faq">FAQ</a>
           {work ? <a href="/">AI voicemail</a> : <a href="/work">Our work</a>}
         </nav>
-        <button className="outline request" onClick={onDemo}>
-          Get my demo
+        <button
+          className="outline request"
+          id={work ? undefined : 'instant-demo-trigger'}
+          aria-haspopup={work ? undefined : 'dialog'}
+          onClick={onDemo}
+        >
+          {work ? 'Get my demo' : 'Instant Demo'}
         </button>
         <button
           className="menu"

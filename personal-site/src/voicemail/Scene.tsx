@@ -3,7 +3,7 @@ import { Icon } from './Icon';
 import { animateOrb } from './orb';
 
 const bars = [8, 16, 28, 15, 44, 65, 30, 57, 84, 45, 29, 68, 42, 24, 39, 20, 11];
-export function Scene() {
+export function Scene({ suspended = false }: { suspended?: boolean }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const orb = useRef<ReturnType<typeof animateOrb> | null>(null);
   const [paused, setPaused] = useState(false);
@@ -22,8 +22,8 @@ export function Scene() {
     };
   }, []);
   useEffect(() => {
-    orb.current?.pause(paused);
-  }, [paused]);
+    orb.current?.pause(paused || suspended);
+  }, [paused, suspended]);
   const label = paused ? 'Resume animation' : 'Pause animation';
   return (
     <div className="scene">
