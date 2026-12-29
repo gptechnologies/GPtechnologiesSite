@@ -1,0 +1,82 @@
+.panel.scanner {
+  container-type: inline-size;
+  background: #15120e;
+  --amber: #ebc269;
+}
+.scanner-demo {
+  position: absolute;
+  inset: 1.15%;
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  grid-template-rows: 6% repeat(2,minmax(0,1fr));
+  gap: 1.1cqw;
+  color: #ede7de;
+  font: 1.78cqw/1.1 DM,sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.workspace, .feed {
+  border: 1px solid #493b2d;
+  border-radius: .65cqw;
+  overflow: hidden;
+  background: #211c16;
+}
+.workspace, .feed-title {
+  display: flex;
+  align-items: center;
+  gap: 1.3cqw;
+  padding-inline: 1.2cqw;
+  font-weight: 700;
+  color: var(--amber);
+}
+.workspace { grid-column: 1/-1; background: #1a1713; font-size: 2.2cqw; }
+.workspace span, .workspace small, .feed-search {
+  border: 1px solid #52422d;
+  padding: 1cqw;
+  font-size: 1.55cqw;
+  border-radius: .4cqw;
+  background: #292118;
+  color: #e5dac6;
+}
+.workspace small {
+  margin-left: auto;
+  font-weight: 400;
+  background: #20311d;
+  color: #86d791;
+  border-color: #35582d;
+}
+.feed { display: grid; grid-template-rows: 15% 8.5% 1fr; --cols: 1.5fr .85fr 1.1fr 1.1fr; }
+.feed:nth-child(odd) { --cols: 1.4fr 1fr .9fr; grid-template-rows: 13% 8.5% 1fr; }
+.feed-title { font-size: 1.95cqw; gap: .8cqw; }
+.feed-title::before { content: '⠿'; opacity: .65; font-size: 1.45cqw; }
+.feed-search {
+  margin-left: auto;
+  width: 33%;
+  font-weight: 400;
+  color: #c1b39a;
+  background: #191610;
+}
+.feed-search::before { content: '⚲'; display: inline-block; transform: rotate(-45deg); margin-right: 1cqw; }
+.feed-columns, .feed-row {
+  display: grid;
+  grid-template-columns: var(--cols);
+  padding-inline: .95cqw;
+  text-align: right;
+  align-items: center;
+  border-bottom: 1px solid #403529;
+}
+.feed-columns { background: #2c2318; color: #e6c782; font-size: 1.55cqw; font-weight: 700; }
+.feed-columns :first-child, .symbol { text-align: left; }
+.feed-list { overflow: hidden; min-height: 0; }
+.feed-track { display: block; height: 100%; }
+.feed-row { height: 12.5%; }
+.feed-row:nth-child(even) { background: #ffffff03; }
+.symbol { font-weight: 700; }
+.venue { display: block; color: #b8ad9e; font-size: 1.36cqw; font-weight: 400; }
+.gain { color: #84db8d; }
+@container (max-width: 480px) {
+  .scanner-demo { font-size: 2.1cqw; }
+  .feed-title { font-size: 2.22cqw; }
+  .venue, .feed-columns, .workspace span, .workspace small { font-size: 1.8cqw; }
+  .feed-track { height: 133.333%; }
+  .feed-search { display: none; }
+}

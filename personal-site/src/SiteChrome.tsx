@@ -41,11 +41,11 @@ export function Header({ onDemo, work = false }: { onDemo: () => void; work?: bo
       <div className="wrap nav">
         <Brand />
         <nav id="links" className={menu ? 'open' : ''}>
-          <a href="/#example">Sample calls</a>
-          <a href="/#how">How it works</a>
-          <a href="/#pricing">Pricing</a>
-          <a href="/#faq">FAQ</a>
-          {work ? <a href="/">AI voicemail</a> : <a href="/work">Our work</a>}
+          <a href="/voicemail#example">Sample calls</a>
+          <a href="/voicemail#how">How it works</a>
+          <a href="/voicemail#pricing">Pricing</a>
+          <a href="/voicemail#faq">FAQ</a>
+          {work ? <a href="/voicemail">AI voicemail</a> : <a href="/work">Our work</a>}
         </nav>
         <button
           className="outline request"
@@ -78,7 +78,7 @@ export function Footer({ work = false }: { work?: boolean }) {
         <p>AI consulting and automation</p>
       </div>
       <div className="foot-links">
-        {work ? <a href="/">AI voicemail</a> : <a href="/work">Our work</a>}
+        {work ? <a href="/voicemail">AI voicemail</a> : <a href="/work">Our work</a>}
         <a href="https://github.com/gptechnologies" target="_blank" rel="noopener noreferrer">
           GitHub
         </a>

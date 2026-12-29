@@ -6,8 +6,7 @@ function voicemail(server: ViteDevServer | PreviewServer) {
     const path = req.url?.split('?')[0];
     if (path === '/work' || path === '/work/') req.url = req.url!.replace(path, '/work.html');
     if (path === '/voicemail' || path === '/voicemail/') {
-      res.writeHead(302, { Location: '/' + req.url!.slice(path.length) });
-      return res.end();
+      req.url = req.url!.replace(path, '/voicemail.html');
     }
     if (req.url !== '/api/demo-requests') return next();
     import('./server/preview.mjs')
@@ -24,5 +23,5 @@ export default defineConfig({
     react(),
     { name: 'voicemail', configureServer: voicemail, configurePreviewServer: voicemail },
   ],
-  build: { rollupOptions: { input: ['index.html', 'work.html'] } },
+  build: { rollupOptions: { input: ['index.html', 'work.html', 'voicemail.html'] } },
 });
