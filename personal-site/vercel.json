@@ -1,5 +1,7 @@
 {
   "framework": "vite",
-  "rewrites": [{ "source": "/work", "destination": "/work.html" }],
-  "redirects": [{ "source": "/voicemail", "destination": "/", "permanent": true }]
+  "rewrites": [
+    { "source": "/work", "destination": "/work.html" },
+    { "source": "/voicemail", "destination": "/voicemail.html" }
+  ]
 }

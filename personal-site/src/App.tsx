@@ -79,7 +79,7 @@ export default function Work() {
                     <h2 id={project.id + '-title'}>{project.title}</h2>
                     <p>{project.description}</p>
                     {project.id === 'voicemail' && (
-                      <a className="solid" href="/#example">
+                      <a className="solid" href="/voicemail#example">
                         <Icon name="play" />
                         Listen to sample calls
                       </a>
