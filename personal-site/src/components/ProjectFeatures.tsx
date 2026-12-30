@@ -29,8 +29,7 @@ export function ProjectFeatures({ features }: { features: ProjectFeature[] }) {
   }
 
   return (
-    <section className="project-features" id="under-the-hood" aria-labelledby={id + '-heading'} tabIndex={-1}>
-      <h2 id={id + '-heading'}>Under the hood<span>.</span></h2>
+    <section className="project-features" id="under-the-hood" aria-label="Project features" tabIndex={-1}>
       <div className="project-feature-tabs" role="tablist" aria-label="Project features">
         {features.map(({ label }, index) => (
           <button

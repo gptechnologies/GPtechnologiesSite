@@ -22,7 +22,7 @@ export function ProjectPage({ id, title, subtitle, intro, preview, features, pro
   const projectLinks = [
     { label: 'Overview', href: '#overview' },
     { label: preview.label, href: '#' + previewId },
-    { label: 'Under the hood', href: '#under-the-hood' },
+    { label: 'Features', href: '#under-the-hood' },
   ];
 
   useEffect(() => {
@@ -43,13 +43,15 @@ export function ProjectPage({ id, title, subtitle, intro, preview, features, pro
               <h1 id="project-name">{title}<span aria-hidden="true">.</span></h1>
               <p className="project-subtitle">{subtitle}</p>
             </div>
-            <a className="project-down" href={'#' + previewId} aria-label={'Explore ' + preview.label.toLowerCase()}>
-              <span aria-hidden="true">↓</span>
-            </a>
           </div>
           <p className="project-intro">{intro}</p>
         </section>
         {preview.content}
+        <a className="project-feature-cue" href="#under-the-hood" aria-label="Jump to project features">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 3v17M5 13l7 7 7-7" />
+          </svg>
+        </a>
         <ProjectFeatures features={features} />
         <div className="project-next">
           <a href="/work#projects"><span aria-hidden="true">←</span> Explore more work</a>
