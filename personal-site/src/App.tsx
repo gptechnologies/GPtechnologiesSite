@@ -70,7 +70,7 @@ export default function Work() {
                 <article
                   key={project.id}
                   id={project.id}
-                  className="case"
+                  className={project.showcase ? 'case case-showcase' : 'case'}
                   aria-labelledby={project.id + '-title'}
                 >
                   <ProjectScene project={project} paused={paused} />
@@ -84,12 +84,19 @@ export default function Work() {
                         Listen to sample calls
                       </a>
                     )}
-                    {project.link && (
+                    {(project.link || project.showcase) && (
                       <div className="case-links">
-                        <a href={project.link} target="_blank" rel="noopener noreferrer">
-                          {project.id === 'purchase-offer' ? 'Client sign-in' : 'View project'}{' '}
-                          <span aria-hidden="true">↗</span>
-                        </a>
+                        {project.showcase && (
+                          <a className="case-showcase-link" href={project.showcase} aria-label={'Explore ' + project.title}>
+                            Explore project <span aria-hidden="true">→</span>
+                          </a>
+                        )}
+                        {project.link && (
+                          <a href={project.link} target="_blank" rel="noopener noreferrer">
+                            {project.showcase ? 'Open ' + project.title : project.id === 'purchase-offer' ? 'Client sign-in' : 'View project'}{' '}
+                            <span aria-hidden="true">↗</span>
+                          </a>
+                        )}
                         {project.resources?.map((r) => (
                           <a key={r.href} href={r.href} target="_blank" rel="noopener noreferrer">
                             {r.label} <span aria-hidden="true">↗</span>

@@ -252,9 +252,6 @@
 }
 
 .work{
- --mono:Mono,monospace;
- --ease-in-out:cubic-bezier(.65,0,.35,1);
- --ease-out:var(--ease);
  background:radial-gradient(ellipse 65% 640px at 80% 0%,#112c46a3,transparent),var(--base);
 }
 .work-heading{padding-top:clamp(150px,13vw,208px)}
@@ -266,6 +263,10 @@
 .motion-control:hover,.case-links a:hover{color:var(--ink)}
 .work-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:76px 48px;padding-bottom:110px}
 .case{display:flex;flex-direction:column;gap:32px}
+.case-showcase{position:relative}
+.case-showcase-link::after{content:'';position:absolute;inset:0}
+.case-showcase .case-links a:not(.case-showcase-link){position:relative}
+.case-showcase:has(.case-showcase-link:focus-visible){outline:2px solid var(--mint);outline-offset:6px}
 .case-copy h2{font-size:clamp(1.85rem,2.65vw,2.5rem);margin:14px 0;letter-spacing:-.05em;line-height:1.08}
 .case-copy p{max-width:54ch;font-size:1.05rem;letter-spacing:-.01em}
 .case .solid,.work .end .solid{width:fit-content;}
@@ -278,6 +279,9 @@
 .case:first-child h2{font-size:clamp(2.5rem,3.45vw,3.25rem)}
 .case:first-child p{max-width:455px}
 .project-figure{width:100%;
+ --mono:Mono,monospace;
+ --ease-in-out:cubic-bezier(.65,0,.35,1);
+ --ease-out:var(--ease);
  margin:0;
  position:relative;
  border-radius:24px;overflow:hidden;

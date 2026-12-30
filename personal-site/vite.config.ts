@@ -1,13 +1,12 @@
 import react from '@vitejs/plugin-react';
 import { defineConfig, type PreviewServer, type ViteDevServer } from 'vite';
+import routes from './vercel.json';
 
 function voicemail(server: ViteDevServer | PreviewServer) {
   server.middlewares.use((req, res, next) => {
     const path = req.url?.split('?')[0];
-    if (path === '/work' || path === '/work/') req.url = req.url!.replace(path, '/work.html');
-    if (path === '/voicemail' || path === '/voicemail/') {
-      req.url = req.url!.replace(path, '/voicemail.html');
-    }
+    const route = routes.rewrites.find(({ source }) => path === source || path === source + '/');
+    if (path && route) req.url = route.destination + req.url!.slice(path.length);
     if (req.url !== '/api/demo-requests') return next();
     import('./server/preview.mjs')
       .then(({ handleRequest }) => handleRequest(req, res))
@@ -23,5 +22,5 @@ export default defineConfig({
     react(),
     { name: 'voicemail', configureServer: voicemail, configurePreviewServer: voicemail },
   ],
-  build: { rollupOptions: { input: ['index.html', 'work.html', 'voicemail.html'] } },
+  build: { rollupOptions: { input: ['index.html', ...routes.rewrites.map(({ destination }) => destination.slice(1))] } },
 });

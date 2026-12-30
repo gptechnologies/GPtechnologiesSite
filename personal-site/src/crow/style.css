@@ -1,0 +1,185 @@
+.crow-page {
+  --project-accent: #ff9d68;
+  --project-panel: #1c1917;
+  --project-tag-edge: #805339;
+  --project-tag-text: #ffc3a2;
+  --crow-line: #403630;
+  --crow-connector: #a96b43;
+  --crow-node: #1c1714;
+}
+
+.crow-page .project-features h2 span { color: var(--project-accent); }
+.crow-feature-art {
+  display: grid;
+  align-content: center;
+  min-height: clamp(240px, 27vw, 388px);
+  padding: clamp(10px, 2.5vw, 36px);
+  border: 1px solid var(--crow-line);
+  background:
+    linear-gradient(#a96b4310 1px, transparent 1px),
+    linear-gradient(90deg, #a96b4310 1px, transparent 1px),
+    radial-gradient(ellipse at center, #2b1c12, #12100f 74%);
+  background-size: 42px 42px, 42px 42px, auto;
+  font-size: clamp(.8rem, 1.3vw, 1.15rem);
+  line-height: 1.3;
+}
+.crow-node {
+  border: 1px solid var(--project-tag-edge);
+  border-radius: 8px;
+  background: var(--crow-node);
+}
+.crow-agreement {
+  padding: clamp(12px, 2vw, 28px);
+  box-shadow: 0 10px 30px #0003;
+}
+.crow-agreement h3, .crow-locked, .crow-contract, .crow-decision {
+  display: flex;
+  align-items: center;
+  gap: .7em;
+}
+.crow-agreement h3 { font-size: 1.14em; line-height: 1.2; }
+.crow-feature-art [data-icon] { color: var(--project-accent); }
+.crow-agreement dl { margin: clamp(10px, 1.65vw, 24px) 0 0; }
+.crow-agreement dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding-block: .63em;
+  border-bottom: 1px solid var(--crow-line);
+}
+.crow-agreement dt, .crow-diagram small, .crow-diagram-caption { color: var(--project-muted); }
+.crow-agreement dd { margin: 0; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.crow-locked { margin-top: .85em; color: var(--project-tag-text); }
+
+.crow-diagram { justify-items: center; text-align: center; }
+.crow-diagram .crow-node { padding: .85em .6em; }
+.crow-diagram :is(.crow-wallet, .crow-contract, .crow-decision) { padding-inline: 1em; }
+.crow-decision, .crow-diagram strong { font-weight: 700; }
+.crow-diagram small { display: block; margin-bottom: .3em; font-size: .92em; }
+.crow-contract { text-align: left; }
+.crow-contract small { margin: .15em 0 0; }
+.crow-wallet, .crow-outcomes strong { color: var(--project-tag-text); }
+.crow-connector { width: 1px; height: clamp(14px, 1.7vw, 26px); background: var(--crow-connector); }
+.crow-branches {
+  position: relative;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  width: 100%;
+  gap: clamp(5px, 1vw, 14px);
+}
+.crow-branches::before {
+  content: '';
+  position: absolute;
+  left: var(--branch-inset);
+  right: var(--branch-inset);
+  height: 1px;
+  background: var(--crow-connector);
+}
+.crow-participants { --branch-inset: 16%; padding-bottom: 15px; }
+.crow-outcomes { --branch-inset: 24%; padding-top: 15px; }
+.crow-participants::before { bottom: 0; }
+.crow-outcomes::before { top: 0; }
+.crow-branches > .crow-node { position: relative; }
+.crow-branches > .crow-node::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  width: 1px;
+  height: 15px;
+  background: var(--crow-connector);
+}
+.crow-participants > .crow-node::before { top: 100%; }
+.crow-outcomes > .crow-node::before { bottom: 100%; }
+.crow-diagram-caption { margin-top: 1.3em; font-size: .93em; }
+
+.crow-matrix { min-width: 0; }
+.crow-matrix-heading {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 20px;
+}
+.crow-matrix-heading h3 {
+  font-size: clamp(1.35rem, 2.2vw, 2.15rem);
+  font-weight: 400;
+  letter-spacing: -.035em;
+}
+.crow-matrix-heading span, .crow-matrix-legend { color: var(--project-muted); font-size: .9rem; }
+.crow-matrix .crow-matrix-intro {
+  margin-top: 12px;
+  max-width: 78ch;
+  font-size: clamp(.95rem, 1.28vw, 1.125rem);
+  color: var(--project-muted);
+}
+.crow-matrix table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: clamp(18px, 2.8vw, 38px);
+  text-align: left;
+  font-size: clamp(.86rem, 1.42vw, 1.26rem);
+  line-height: 1.35;
+}
+.crow-matrix :is(th, td) {
+  padding: clamp(7px, 1vw, 16px);
+  border-bottom: 1px solid var(--crow-line);
+}
+.crow-matrix thead th { font-size: .92em; color: var(--project-muted); font-weight: 400; }
+.crow-matrix :is(th, td):nth-child(2),
+.crow-matrix :is(th, td):nth-child(3),
+.crow-matrix :is(th, td):nth-child(4) { width: 13%; text-align: center; }
+.crow-matrix-action th { width: 23%; padding-block: 0; }
+.crow-matrix-action td:last-child { color: #d6d0ca; }
+.crow-matrix button {
+  display: flex;
+  align-items: center;
+  gap: .7em;
+  width: 100%;
+  min-height: 48px;
+  padding-block: clamp(7px, 1vw, 15px);
+  text-align: left;
+  font-weight: 400;
+}
+.crow-matrix button span, .crow-eligible { color: var(--project-accent); font-weight: 700; }
+.crow-matrix button:hover { color: var(--project-tag-text); }
+.crow-matrix-action[data-expanded="true"], .crow-matrix-details { background: #231d19; }
+.crow-matrix-details td { padding: clamp(10px, 1.65vw, 23px); }
+.crow-matrix-details p { font-size: 1em; }
+.crow-matrix-details dl {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 20px;
+  margin: 12px 0 0;
+  font-size: .93em;
+}
+.crow-matrix-details dt { font-weight: 700; color: var(--project-tag-text); }
+.crow-matrix-details dd { margin: 2px 0 0; color: var(--project-muted); }
+.crow-matrix-legend { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 18px; }
+.crow-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (max-width: 680px) {
+  .crow-page .project-feature-tabs {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-flow: row;
+  }
+  .crow-page .project-feature-tabs button { min-height: 44px; font-size: .875rem; }
+  .crow-matrix table { font-size: clamp(.72rem, 2.75vw, .92rem); }
+  .crow-matrix :is(th, td) { padding-inline: 3px; }
+  .crow-matrix button { gap: .35em; }
+  .crow-matrix-details td { padding: 10px; }
+}
+
+@media (max-width: 380px) {
+  .crow-page .project-feature-panel.is-full-width { padding-inline: 10px; }
+  .crow-matrix-details dl { grid-template-columns: 1fr; }
+}
