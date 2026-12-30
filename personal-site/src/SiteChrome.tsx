@@ -14,10 +14,11 @@ function Brand() {
   );
 }
 type HeaderProps =
-  | { onDemo: () => void; work?: boolean; projectLinks?: never }
+  | { onDemo: () => void; work?: never; projectLinks?: never }
+  | { work: true; onDemo?: never; projectLinks?: never }
   | { projectLinks: { label: string; href: string }[]; onDemo?: never; work?: never };
 
-export function Header({ onDemo, work = false, projectLinks }: HeaderProps) {
+export function Header({ onDemo, work, projectLinks }: HeaderProps) {
   const [menu, setMenu] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
 
@@ -47,23 +48,28 @@ export function Header({ onDemo, work = false, projectLinks }: HeaderProps) {
         <nav id="links" aria-label={projectLinks ? 'Project navigation' : undefined} className={menu ? 'open' : ''}>
           {projectLinks ? projectLinks.map(({ label, href }) => (
             <a key={href} href={href} onClick={() => setMenu(false)}>{label}</a>
-          )) : (
+          )) : work ? (
             <>
-              <a href="/voicemail#example">Sample calls</a>
-              <a href="/voicemail#how">How it works</a>
-              <a href="/voicemail#pricing">Pricing</a>
-              <a href="/voicemail#faq">FAQ</a>
-              {work ? <a href="/voicemail">AI voicemail</a> : <a href="/work">Our work</a>}
+              <a href="/#projects">Our work</a>
+              <a href="/work/voicemail">Voicemail Agent</a>
+            </>
+          ) : (
+            <>
+              <a href="#example">Sample calls</a>
+              <a href="#how">How it works</a>
+              <a href="#pricing">Pricing</a>
+              <a href="#faq">FAQ</a>
+              <a href="/#projects">Our work</a>
             </>
           )}
         </nav>
         {onDemo && <button
           className="outline request"
-          id={work ? undefined : 'instant-demo-trigger'}
-          aria-haspopup={work ? undefined : 'dialog'}
+          id="instant-demo-trigger"
+          aria-haspopup="dialog"
           onClick={onDemo}
         >
-          {work ? 'Get my demo' : 'Instant Demo'}
+          Instant Demo
         </button>}
         <button
           className="menu"
@@ -80,7 +86,7 @@ export function Header({ onDemo, work = false, projectLinks }: HeaderProps) {
     </header>
   );
 }
-export function Footer({ work = false }: { work?: boolean }) {
+export function Footer() {
   return (
     <footer className="wrap">
       <div>
@@ -88,7 +94,7 @@ export function Footer({ work = false }: { work?: boolean }) {
         <p>AI consulting and automation</p>
       </div>
       <div className="foot-links">
-        {work ? <a href="/voicemail">AI voicemail</a> : <a href="/work">Our work</a>}
+        <a href="/#projects">Our work</a>
         <a href="https://github.com/gptechnologies" target="_blank" rel="noopener noreferrer">
           GitHub
         </a>

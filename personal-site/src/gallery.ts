@@ -2,12 +2,13 @@ import './gallery-previews/gallery-replay';
 import './scanner-demo';
 import './voicemail-agents-panel.js';
 
-// Preserve previously shared links to voicemail samples and case studies.
+// Route previously shared project links to the current portfolio pages.
 function resolveLegacyLink() {
   const { hash, search } = location;
   if (/^#(example|how|pricing|faq|contact|compatibility)$/.test(hash) ||
       new URLSearchParams(search).has('demo')) {
-    location.replace('/voicemail' + search + hash);
+    const section = hash === '#how' ? '#under-the-hood' : hash === '#example' ? '#call-preview' : '#overview';
+    location.replace('/work/voicemail' + section);
   } else if (/^#(chainideas|crow|cot|purchase-offer|audit|voicemail|forecasting|rfp|billing)$/.test(hash)) {
     location.replace('/work' + search + hash);
   }

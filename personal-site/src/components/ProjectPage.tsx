@@ -37,7 +37,7 @@ export function ProjectPage({ id, title, subtitle, intro, preview, features, pro
       <Header projectLinks={projectLinks} />
       <main className="wrap">
         <section className="project-hero" id="overview" aria-labelledby="project-name" tabIndex={-1}>
-          <a className="project-back" href={'/work#' + id}><span aria-hidden="true">←</span> Back to work</a>
+          <a className="project-back" href="/#projects"><span aria-hidden="true">←</span> Back to work</a>
           <div className="project-hero-main">
             <div>
               <h1 id="project-name">{title}<span aria-hidden="true">.</span></h1>
@@ -52,7 +52,7 @@ export function ProjectPage({ id, title, subtitle, intro, preview, features, pro
         {preview.content}
         <ProjectFeatures features={features} />
         <div className="project-next">
-          <a href="/work#projects"><span aria-hidden="true">←</span> Explore more work</a>
+          <a href="/#projects"><span aria-hidden="true">←</span> Explore more work</a>
           {productLink ? (
             <a href={productLink}>{productLabel ?? 'Open ' + title} <span aria-hidden="true">{productLink.startsWith('/') ? '→' : '↗'}</span></a>
           ) : (

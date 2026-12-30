@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { Header, Footer } from './SiteChrome';
-import { DemoDialog } from './voicemail/DemoDialog';
 import { demoEmail } from './voicemail/config';
 import { Icon } from './voicemail/Icon';
 import { ProjectScene } from './components/ProjectScene';
@@ -11,7 +10,6 @@ const filters = ['All work', 'AI assistants', 'Operations', 'Markets'];
 export default function Work() {
   const [filter, setFilter] = useState(filters[0]);
   const [paused, setPaused] = useState(false);
-  const [demo, setDemo] = useState(false);
   const visible = projects.filter((project) => filter === filters[0] || project.group === filter);
   useEffect(() => {
     function reveal() {
@@ -27,7 +25,7 @@ export default function Work() {
   }, []);
   return (
     <>
-      <Header work onDemo={() => setDemo(true)} />
+      <Header work />
       <main className="work">
         <div className="wrap">
           <section className="work-heading">
@@ -78,12 +76,6 @@ export default function Work() {
                     <div className="label">{project.category}</div>
                     <h2 id={project.id + '-title'}>{project.title}</h2>
                     <p>{project.description}</p>
-                    {project.id === 'voicemail' && (
-                      <a className="solid" href="/voicemail#example">
-                        <Icon name="play" />
-                        Listen to sample calls
-                      </a>
-                    )}
                     {(project.link || project.showcase) && (
                       <div className="case-links">
                         {project.showcase && (
@@ -124,8 +116,7 @@ export default function Work() {
           </div>
         </section>
       </main>
-      <Footer work />
-      {demo && <DemoDialog source="header" scenario="auto" close={() => setDemo(false)} />}
+      <Footer />
     </>
   );
 }

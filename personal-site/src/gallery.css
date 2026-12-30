@@ -204,6 +204,24 @@ a.panel div::after {
 }
 
 .voice::after { content: none; }
+.voice-tile-arrow {
+  position: absolute;
+  right: clamp(12px, 2vw, 32px);
+  bottom: clamp(8px, 1.4vw, 22px);
+  z-index: 1;
+  color: white;
+  font: clamp(23px, 2.2vw, 34px)/1 Arial, sans-serif;
+  text-shadow: 0 2px 8px #080a10;
+  pointer-events: none;
+  transition: opacity .28s, transform .32s;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .voice:not(:hover, :focus-visible) .voice-tile-arrow {
+    opacity: 0;
+    transform: translate(-5px, 5px);
+  }
+}
 .panel:is(.scanner,.charts,.escrow)::after {
   background: linear-gradient(#06050318 20%, #09070566 50%, #080604f5 96%);
   transition: opacity .3s;

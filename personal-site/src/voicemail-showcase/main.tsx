@@ -25,8 +25,6 @@ createRoot(document.getElementById('root')!).render(
         ),
       }}
       features={features}
-      productLink="/voicemail#example"
-      productLabel="Listen to sample calls"
     />
   </StrictMode>,
 );

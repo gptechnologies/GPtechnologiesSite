@@ -48,7 +48,7 @@ function ArchitectureIllustration() {
         <div className="crow-node">Arbitrator</div>
       </div>
       <div className="crow-connector" aria-hidden="true" />
-      <div className="crow-node crow-wallet">Wallet signatures</div>
+      <div className="crow-node crow-wallet">Sign a transaction for the action</div>
       <div className="crow-connector" aria-hidden="true" />
       <div className="crow-node crow-contract">
         <Icon name="lock" />
@@ -62,7 +62,7 @@ export const features: ProjectFeature[] = [
   {
     label: 'Escrow Creation & Funding',
     description: 'Create peer-to-peer escrow agreements with customizable terms, payment amounts, participating parties, and designated arbitrators. Fund the agreement upfront. All terms, participants, and settlement conditions are immutable once the escrow is created.',
-    tags: ['Arbitrum', 'Smart Contracts', 'Wallet Integration'],
+    tags: ['Arbitrum', 'Smart Contracts', 'Direct Token Transfer'],
     illustration: <AgreementIllustration />,
   },
   {
@@ -77,7 +77,7 @@ export const features: ProjectFeature[] = [
   },
   {
     label: 'Architecture & Technology',
-    description: 'Crow is built around smart contracts deployed on Arbitrum that govern the creation, funding, arbitration, and settlement of peer-to-peer escrow agreements. The contracts enforce participant permissions, immutable agreement parameters, and predetermined distribution logic. A web interface enables participants to interact with their escrows through connected wallets.',
+    description: 'Crow does not ask you to connect a wallet, grant a token allowance, or give the app authority over your funds. The buyer, seller, and arbitrator addresses are fixed when the agreement is created. For a role-restricted action, the designated wallet signs a zero-value transaction that calls the available function with no arguments. Public actions can be called by anyone when the contract conditions are met. Funding is a direct token transfer to the escrow.',
     tags: ['Arbitrum', 'EVM', 'Smart Contracts', 'Web3', 'Next.js', 'React', 'Viem', 'Solidity', 'Hardhat'],
     illustration: <ArchitectureIllustration />,
   },
