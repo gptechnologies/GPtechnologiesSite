@@ -9,7 +9,7 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ProjectPage
       id="voicemail"
-      title="Voicemail Agent"
+      title="Voice Agents"
       subtitle="Replace your voicemail with an AI agent"
       intro="Only if a caller would otherwise go to voicemail, your AI will pick up and answer questions, book meetings or follow-ups, and send confirmations to the business and caller."
       preview={{

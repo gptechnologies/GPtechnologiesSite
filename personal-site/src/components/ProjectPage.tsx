@@ -42,17 +42,17 @@ export function ProjectPage({ id, title, subtitle, intro, preview, features, pro
           <div className="project-hero-copy">
             <p className="project-subtitle">{subtitle}</p>
             <p className="project-intro">{intro}</p>
-            <a className="project-hood-cue" href="#under-the-hood">
-              <span>
-                See under the hood
-                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M12 3v17M5 13l7 7 7-7" />
-                </svg>
-              </span>
-            </a>
           </div>
+          <a className="project-hood-cue" href="#under-the-hood">
+            <span>
+              See under the hood
+              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 3v17M5 13l7 7 7-7" />
+              </svg>
+            </span>
+          </a>
+          <div className="project-hero-preview">{preview.content}</div>
         </section>
-        {preview.content}
         <ProjectFeatures features={features} />
         <div className="project-next">
           <a href="/#projects"><span aria-hidden="true">←</span> Explore more work</a>

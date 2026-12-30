@@ -12,7 +12,7 @@ createRoot(document.getElementById('root')!).render(
   <StrictMode>
     <ProjectPage
       id={cot.id}
-      title="Commitment of Traders charts"
+      title="COT Charts"
       subtitle="Weekly positioning of non-commercials"
       intro="Visualizes long and short positioning of non-commercials from COT data to show net positioning and change over time."
       preview={{

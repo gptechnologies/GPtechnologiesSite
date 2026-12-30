@@ -205,3 +205,22 @@
 @media (prefers-reduced-motion: reduce) {
   .ci-incoming td { animation: none; }
 }
+
+@media (min-width: 1024px) {
+  #scanner {
+    width: min(100%, 108cqh - 68px);
+    justify-self: end;
+    container-type: inline-size;
+  }
+  .ci-showcase { padding: 1.2cqw; }
+  .ci-app-titlebar { padding: .4cqw .6cqw 1.4cqw; }
+  .ci-app-title { gap: 1cqw; font-size: 2.25cqw; }
+  .ci-app-nav { padding: .5cqw 1cqw; font-size: 1.8cqw; }
+  .ci-scanner-status { font-size: 1.8cqw; }
+  .ci-scanner-grid { gap: 1cqw; }
+  .ci-screen-title { padding: 1.1cqw; font-size: 2.1cqw; }
+  .ci-screen table { font-size: 1.75cqw; }
+  .ci-screen :is(th, td) { padding: .8cqw .28cqw; }
+  .ci-screen :is(th, td):first-child { padding-left: .65cqw; }
+  .ci-dex { margin-top: .2cqw; }
+}
