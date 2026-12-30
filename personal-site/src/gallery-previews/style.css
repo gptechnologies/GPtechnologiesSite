@@ -1,0 +1,11 @@
+gallery-replay { display: block; aspect-ratio: 1; }
+gallery-replay svg { display: block; width: 100%; height: 100%; }
+gallery-replay[data-demo="crow"] { background: radial-gradient(ellipse at 50% 0%, #503975, #251d40 57%, #151127); }
+gallery-replay[data-demo="cot"] { background: #101827; }
+gallery-replay .party rect { fill: #33294b; stroke: #685584; transition: fill .3s, stroke .3s; }
+gallery-replay .party.selected rect { fill: #503974; stroke: #cfacff; }
+gallery-replay .party.paid rect { fill: #254543; stroke: #86ecc9; }
+
+@media (prefers-reduced-motion: reduce) {
+  gallery-replay .party rect { transition: none; }
+}

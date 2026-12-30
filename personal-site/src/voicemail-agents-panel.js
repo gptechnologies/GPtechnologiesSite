@@ -110,6 +110,8 @@ const peaks = [
 ];
 
 class VoicemailAgentsPanel extends HTMLElement {
+  static observedAttributes = ['paused'];
+
   constructor() {
     super();
     this.attachShadow({ mode: 'open' }).append(template.content.cloneNode(true));
@@ -199,14 +201,15 @@ class VoicemailAgentsPanel extends HTMLElement {
       render();
       frame = requestAnimationFrame(tick);
     }
-    function sync() {
+    const sync = () => {
       cancelAnimationFrame(frame);
       if (motion.matches) render();
-      else if (visible && !document.hidden) {
+      else if (visible && !document.hidden && !this.hasAttribute('paused')) {
         previous = performance.now();
         frame = requestAnimationFrame(tick);
       }
-    }
+    };
+    this.sync = sync;
     const size = new ResizeObserver(resize);
     const view = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
@@ -223,9 +226,11 @@ class VoicemailAgentsPanel extends HTMLElement {
       cancelAnimationFrame(frame);
       document.removeEventListener('visibilitychange', sync);
       motion.removeEventListener('change', sync);
+      this.sync = undefined;
     };
   }
 
+  attributeChangedCallback() { this.sync?.(); }
   disconnectedCallback() { this.cleanup(); }
 }
 

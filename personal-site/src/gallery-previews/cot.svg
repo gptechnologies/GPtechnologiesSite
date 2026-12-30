@@ -1,0 +1,26 @@
+<svg class="cot" viewBox="0 0 750 750" aria-hidden="true" fill="#eef2f8">
+  <text x="18" y="47" font-size="24" font-weight="700" letter-spacing="-1">COT — Non-Commercials</text>
+  <rect x="493" y="13" width="239" height="52" rx="5" fill="#1e293b" stroke="#41516a"/>
+  <text x="505" y="32" font-size="13" fill="#afbdd1">Asset</text>
+  <path d="m708 40 6 6 6-6" fill="none" stroke="#9baac1" stroke-width="2"/>
+  <rect x="18" y="84" width="714" height="648" rx="6" fill="#1e293b" stroke="#344259"/>
+  <g font-size="18" font-weight="700">
+    <text x="40" y="123">Positions</text>
+    <text x="40" y="504">Δ Positions</text>
+  </g>
+  <g font-size="15">
+    <path d="M568 117h21" stroke="#14c9ae" stroke-width="2"/>
+    <text x="595" y="122">Long</text>
+    <path d="M642 117h21" stroke="#ff636c" stroke-width="2"/>
+    <text x="669" y="122">Short</text>
+    <text x="710" y="504" text-anchor="end" fill="#b7c4d6">Sample weekly replay</text>
+  </g>
+  <rect x="40" y="137" width="670" height="323" fill="#101827"/>
+  <rect x="40" y="518" width="670" height="194" fill="#101827"/>
+  <g class="cot-series">
+    <text class="cot-name" x="505" y="55" font-size="16" font-weight="700"></text>
+    <g class="cot-axes" font-size="14" fill="#b7c4d6"></g>
+    <clipPath id="cot-window"><rect x="88" width="613" height="750"/></clipPath>
+    <g class="cot-lines" clip-path="url(#cot-window)"></g>
+  </g>
+</svg>

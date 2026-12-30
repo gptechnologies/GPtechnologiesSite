@@ -166,7 +166,6 @@ voicemail-agents-panel:not(:defined) { display: block; aspect-ratio: 3; }
 
 .panel.escrow { background: radial-gradient(ellipse at 50% 0%, #503975, #251d40 57%, #151127); }
 .panel.charts { background: #101827; }
-.cot { display: block; width: 100%; height: 100%; }
 .art {
   position: absolute;
   width: 100%;
@@ -235,10 +234,6 @@ a.panel div::after {
   h1 a { transform: none; }
   * { transition: none !important; }
 }
-.crow { display: block; width: 100%; height: 100%; }
-.crow .party rect { fill: #33294b; stroke: #685584; transition: fill .3s, stroke .3s; }
-.crow .party.selected rect { fill: #503974; stroke: #cfacff; }
-.crow .party.paid rect { fill: #254543; stroke: #86ecc9; }
 .panel.escrow::after {
   background: linear-gradient(#0c08130d 30%, #100b2066 54%, #100b20fa 96%);
 }
@@ -252,7 +247,6 @@ a.panel div::after {
     margin: 1.15%;
     aspect-ratio: 1;
   }
-  .crow, .cot { height: auto; aspect-ratio: 1; }
   .panel:is(.scanner,.charts,.escrow) div {
     position: relative;
     padding: 12px 52px 18px 16px;

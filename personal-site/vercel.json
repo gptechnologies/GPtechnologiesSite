@@ -2,6 +2,10 @@
   "framework": "vite",
   "rewrites": [
     { "source": "/work", "destination": "/work.html" },
+    { "source": "/work/chainideas", "destination": "/chainideas.html" },
+    { "source": "/work/crow", "destination": "/crow.html" },
+    { "source": "/work/cot", "destination": "/cot.html" },
+    { "source": "/work/voicemail", "destination": "/voicemail-showcase.html" },
     { "source": "/voicemail", "destination": "/voicemail.html" }
   ]
 }

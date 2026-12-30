@@ -6,6 +6,7 @@ export interface Project {
   visualDescription: string;
   title: string;
   description: string;
+  showcase?: string;
   link?: string;
   resources?: Array<{
     label: string;
@@ -16,6 +17,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     id: 'voicemail',
+    showcase: '/work/voicemail',
     group: 'AI assistants',
     category: 'Customer service',
     title: 'AI voicemail',
@@ -83,6 +85,7 @@ export const projects: Project[] = [
   },
   {
     id: 'cot',
+    showcase: '/work/cot',
     group: 'Markets',
     category: 'Market research',
     title: 'Commitments of Traders charts',
@@ -95,6 +98,7 @@ export const projects: Project[] = [
   },
   {
     id: 'chainideas',
+    showcase: '/work/chainideas',
     group: 'Markets',
     category: 'Market monitoring',
     title: 'ChainIdeas',
@@ -106,6 +110,7 @@ export const projects: Project[] = [
   },
   {
     id: 'crow',
+    showcase: '/work/crow',
     group: 'Markets',
     category: 'Digital agreements',
     title: 'Crow',

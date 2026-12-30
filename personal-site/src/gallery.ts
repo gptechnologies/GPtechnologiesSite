@@ -1,5 +1,4 @@
-import './escrow-demo';
-import './cot-demo';
+import './gallery-previews/gallery-replay';
 import './scanner-demo';
 import './voicemail-agents-panel.js';
 
@@ -39,7 +38,7 @@ window.addEventListener('pagehide', clearTransition);
 
 for (const panel of document.querySelectorAll<HTMLAnchorElement>('a.panel[href]')) {
   panel.addEventListener('click', async event => {
-    if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey ||
+    if (panel.classList.contains('voice') || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey ||
         matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     event.preventDefault();
     if (overlay) return;

@@ -13,7 +13,11 @@ function Brand() {
     </a>
   );
 }
-export function Header({ onDemo, work = false }: { onDemo: () => void; work?: boolean }) {
+type HeaderProps =
+  | { onDemo: () => void; work?: boolean; projectLinks?: never }
+  | { projectLinks: { label: string; href: string }[]; onDemo?: never; work?: never };
+
+export function Header({ onDemo, work = false, projectLinks }: HeaderProps) {
   const [menu, setMenu] = useState(false);
   const toggle = useRef<HTMLButtonElement>(null);
 
@@ -37,24 +41,30 @@ export function Header({ onDemo, work = false }: { onDemo: () => void; work?: bo
   }, [menu]);
 
   return (
-    <header className={work ? '' : 'sales-header'}>
+    <header className={projectLinks ? 'project-header' : work ? '' : 'sales-header'}>
       <div className="wrap nav">
         <Brand />
-        <nav id="links" className={menu ? 'open' : ''}>
-          <a href="/voicemail#example">Sample calls</a>
-          <a href="/voicemail#how">How it works</a>
-          <a href="/voicemail#pricing">Pricing</a>
-          <a href="/voicemail#faq">FAQ</a>
-          {work ? <a href="/voicemail">AI voicemail</a> : <a href="/work">Our work</a>}
+        <nav id="links" aria-label={projectLinks ? 'Project navigation' : undefined} className={menu ? 'open' : ''}>
+          {projectLinks ? projectLinks.map(({ label, href }) => (
+            <a key={href} href={href} onClick={() => setMenu(false)}>{label}</a>
+          )) : (
+            <>
+              <a href="/voicemail#example">Sample calls</a>
+              <a href="/voicemail#how">How it works</a>
+              <a href="/voicemail#pricing">Pricing</a>
+              <a href="/voicemail#faq">FAQ</a>
+              {work ? <a href="/voicemail">AI voicemail</a> : <a href="/work">Our work</a>}
+            </>
+          )}
         </nav>
-        <button
+        {onDemo && <button
           className="outline request"
           id={work ? undefined : 'instant-demo-trigger'}
           aria-haspopup={work ? undefined : 'dialog'}
           onClick={onDemo}
         >
           {work ? 'Get my demo' : 'Instant Demo'}
-        </button>
+        </button>}
         <button
           className="menu"
           ref={toggle}
