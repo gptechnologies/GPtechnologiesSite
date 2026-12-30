@@ -10,7 +10,7 @@ createRoot(document.getElementById('root')!).render(
     <ProjectPage
       id="chainideas"
       title="ChainIdeas"
-      subtitle="Solana market scanner."
+      subtitle="Solana market scanner"
       intro="Discover unusual volume, emerging trading pairs, and high-momentum activity across Solana — in a dedicated workspace that brings the market into focus."
       preview={{ id: 'scanner', label: 'Scanner', content: <ScannerShowcase /> }}
       features={features}

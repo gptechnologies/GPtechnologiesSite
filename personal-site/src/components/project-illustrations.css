@@ -15,7 +15,6 @@
   --example-surface: #172334;
   --example-line: #334762;
 }
-.cot-page .project-hero h1 { font-size: clamp(2.25rem, 8.4vw, 8rem); }
 
 .example-visual {
   display: grid;

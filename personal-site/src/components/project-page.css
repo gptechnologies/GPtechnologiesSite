@@ -4,7 +4,7 @@
   --project-panel: #24231f;
   --project-tag-edge: #726446;
   --project-tag-text: #dbc7a3;
-  background: #090a0a;
+  background: #000;
   color: #f4f4f1;
   min-height: 100vh;
 }
@@ -17,7 +17,21 @@
   outline-offset: 4px;
 }
 
-.project-hero { padding-block: 28px clamp(36px, 5.5vw, 76px); }
+.project-page .nav {
+  width: 96%;
+  height: 72px;
+  border-bottom: 0;
+}
+.project-hero {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  margin-inline: calc(50% - 48vw);
+  min-height: calc(100svh - 72px);
+  padding-bottom: 7svh;
+  color: white;
+}
+.project-back { margin-bottom: auto; }
 .project-back, .project-next a {
   display: inline-flex;
   align-items: center;
@@ -26,45 +40,81 @@
   color: var(--project-muted);
 }
 .project-back:hover, .project-next a:hover { color: var(--project-accent); }
-.project-hero-main {
-  display: flex;
-  align-items: end;
-  justify-content: space-between;
-  gap: 12px;
-  margin-top: clamp(38px, 6.2vw, 94px);
-}
 .project-hero h1 {
-  font-size: clamp(2.8rem, 10vw, 9rem);
+  margin: 8svh 0 clamp(36px, 6vw, 14svh) -.035em;
+  font-size: min(11.7vw, 35svh);
   font-weight: 700;
-  line-height: .94;
-  letter-spacing: -.085em;
+  line-height: .92;
+  letter-spacing: -.08em;
+  text-wrap: balance;
 }
-.project-hero h1 span { background: none; color: var(--project-accent); }
-.project-subtitle {
-  margin-top: clamp(16px, 2.6vw, 38px);
-  font-size: clamp(1.22rem, 2.5vw, 2.2rem);
-  color: #d9d7d0;
-  letter-spacing: -.025em;
+.cot-page .project-hero h1 {
+  max-width: 7.5em;
+  font-size: min(9.2vw, 21svh);
 }
-.project-down {
+.project-hero-copy {
   display: grid;
-  place-items: center;
-  flex-shrink: 0;
-  width: clamp(44px, 6vw, 84px);
-  aspect-ratio: 1;
-  border: 1px solid #44433f;
-  border-radius: 50%;
-  font-size: clamp(1.5rem, 3.4vw, 3rem);
-  line-height: 1;
+  width: 100%;
+  grid-template-columns: 13.5vw minmax(320px, 27vw) 1fr;
+  column-gap: 3vw;
+  align-items: start;
 }
-.project-down:hover { background: #24231f; }
-.project-intro {
-  max-width: 70ch;
-  margin-top: clamp(22px, 4vw, 54px);
-  color: var(--project-muted);
-  font-size: clamp(1.05rem, 2vw, 1.85rem);
-  line-height: 1.46;
-  letter-spacing: -.018em;
+.project-subtitle, .project-intro {
+  margin: 0;
+  font-size: max(.8rem, .96vw);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -.025em;
+  text-transform: uppercase;
+  color: inherit;
+}
+.project-subtitle { max-width: 18ch; text-wrap: balance; }
+.project-hood-cue {
+  justify-self: end;
+  align-self: end;
+}
+.project-hood-cue span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  border: 1px solid #ffffff70;
+  border-radius: 100px;
+  background: #141626cf;
+  font-size: clamp(15px, 1.1vw, 20px);
+  font-weight: 700;
+  letter-spacing: -.02em;
+  transition: border-color .2s, background-color .2s;
+}
+.project-hood-cue svg { color: #d2d2d6; }
+.project-hood-cue:is(:hover,:focus-visible) span {
+  animation-play-state: paused;
+  background: #292d44;
+  border-color: white;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-hood-cue span { animation: project-cue-pulse 2.4s ease-in-out infinite; }
+}
+@keyframes project-cue-pulse {
+  30% { opacity: .76; transform: translateY(5px); }
+  60%, 100% { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 800px) {
+  .project-page .nav { width: 90%; }
+  .project-hero {
+    margin-inline: 0;
+    min-height: auto;
+    padding-bottom: 36px;
+  }
+  .project-hero h1 { font-size: 17vw; margin-block: 10svh 7svh; }
+  .cot-page .project-hero h1 { font-size: 12vw; }
+  .project-hero-copy {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: 32px 4vw;
+  }
+  .project-subtitle, .project-intro { font-size: .75rem; line-height: 1.2; }
+  .project-hood-cue { grid-column: 1 / -1; }
 }
 
 .project-preview-square { width: min(100%, 760px); margin-inline: auto; }
@@ -158,8 +208,6 @@
 .project-feature-panel.is-full-width { grid-template-columns: minmax(0, 1fr); }
 
 @media (max-width: 680px) {
-  .project-hero { padding-top: 12px; }
-  .project-hero-main { margin-top: 30px; }
   .project-feature-panel { grid-template-columns: minmax(0, 1fr); min-height: 0; }
 }
 

@@ -21,7 +21,7 @@ export function ProjectPage({ id, title, subtitle, intro, preview, features, pro
   const previewId = preview.id;
   const projectLinks = [
     { label: 'Overview', href: '#overview' },
-    { label: preview.label, href: '#' + previewId },
+    ...(id === 'chainideas' ? [] : [{ label: preview.label, href: '#' + previewId }]),
     { label: 'Under the hood', href: '#under-the-hood' },
   ];
 
@@ -38,16 +38,19 @@ export function ProjectPage({ id, title, subtitle, intro, preview, features, pro
       <main className="wrap">
         <section className="project-hero" id="overview" aria-labelledby="project-name" tabIndex={-1}>
           <a className="project-back" href="/#projects"><span aria-hidden="true">←</span> Back to work</a>
-          <div className="project-hero-main">
-            <div>
-              <h1 id="project-name">{title}<span aria-hidden="true">.</span></h1>
-              <p className="project-subtitle">{subtitle}</p>
-            </div>
-            <a className="project-down" href={'#' + previewId} aria-label={'Explore ' + preview.label.toLowerCase()}>
-              <span aria-hidden="true">↓</span>
+          <h1 id="project-name">{title}</h1>
+          <div className="project-hero-copy">
+            <p className="project-subtitle">{subtitle}</p>
+            <p className="project-intro">{intro}</p>
+            <a className="project-hood-cue" href="#under-the-hood">
+              <span>
+                See under the hood
+                <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M12 3v17M5 13l7 7 7-7" />
+                </svg>
+              </span>
             </a>
           </div>
-          <p className="project-intro">{intro}</p>
         </section>
         {preview.content}
         <ProjectFeatures features={features} />
