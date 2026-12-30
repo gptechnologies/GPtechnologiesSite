@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useId, useRef, useState, type KeyboardEvent, type ReactNode, type TouchEvent } from 'react';
 
 export type ProjectFeature = {
   label: string;
@@ -12,6 +12,34 @@ export function ProjectFeatures({ features }: { features: ProjectFeature[] }) {
   const [active, setActive] = useState(0);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const id = useId();
+  const swipeStart = useRef<{ x: number; y: number; identifier: number } | null>(null);
+
+  function startSwipe(event: TouchEvent<HTMLElement>) {
+    if (event.touches.length !== 1) {
+      swipeStart.current = null;
+      return;
+    }
+
+    const touch = event.touches[0];
+    swipeStart.current = { x: touch.clientX, y: touch.clientY, identifier: touch.identifier };
+  }
+
+  function endSwipe(event: TouchEvent<HTMLElement>) {
+    const start = swipeStart.current;
+    swipeStart.current = null;
+    if (!start) return;
+
+    const touch = Array.from(event.changedTouches).find(touch => touch.identifier === start.identifier);
+    if (!touch) return;
+
+    const dx = touch.clientX - start.x;
+    const dy = touch.clientY - start.y;
+    if (Math.abs(dx) < 48 || Math.abs(dx) <= Math.abs(dy) * 1.35) return;
+
+    if (event.cancelable) event.preventDefault();
+    const direction = dx < 0 ? 1 : -1;
+    setActive(current => (current + direction + features.length) % features.length);
+  }
 
   function navigate(event: KeyboardEvent, index: number) {
     let next: number;
@@ -29,7 +57,15 @@ export function ProjectFeatures({ features }: { features: ProjectFeature[] }) {
   }
 
   return (
-    <section className="project-features" id="under-the-hood" aria-labelledby={id + '-heading'} tabIndex={-1}>
+    <section
+      className="project-features"
+      id="under-the-hood"
+      aria-labelledby={id + '-heading'}
+      tabIndex={-1}
+      onTouchStart={startSwipe}
+      onTouchEnd={endSwipe}
+      onTouchCancel={() => { swipeStart.current = null; }}
+    >
       <h2 id={id + '-heading'}>Under the hood<span>.</span></h2>
       <div className="project-feature-tabs" role="tablist" aria-label="Project features">
         {features.map(({ label }, index) => (

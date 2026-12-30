@@ -81,7 +81,10 @@
 .project-preview-caption button { display: flex; align-items: center; gap: 8px; min-height: 44px; }
 .project-preview-caption button:hover { color: var(--project-accent); }
 
-.project-features { padding-top: clamp(52px, 7vw, 104px); }
+.project-features {
+  padding-top: clamp(52px, 7vw, 104px);
+  touch-action: pan-y pinch-zoom;
+}
 .project-features h2 {
   margin-bottom: clamp(24px, 4vw, 54px);
   font-size: clamp(2.35rem, 5vw, 4.5rem);
