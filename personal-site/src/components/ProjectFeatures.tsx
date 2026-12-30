@@ -60,13 +60,12 @@ export function ProjectFeatures({ features }: { features: ProjectFeature[] }) {
     <section
       className="project-features"
       id="under-the-hood"
-      aria-labelledby={id + '-heading'}
+      aria-label="Project features"
       tabIndex={-1}
       onTouchStart={startSwipe}
       onTouchEnd={endSwipe}
       onTouchCancel={() => { swipeStart.current = null; }}
     >
-      <h2 id={id + '-heading'}>Under the hood<span>.</span></h2>
       <div className="project-feature-tabs" role="tablist" aria-label="Project features">
         {features.map(({ label }, index) => (
           <button

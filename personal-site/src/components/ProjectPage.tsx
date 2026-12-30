@@ -22,7 +22,7 @@ export function ProjectPage({ id, title, subtitle, intro, preview, features, pro
   const projectLinks = [
     { label: 'Overview', href: '#overview' },
     ...(id === 'chainideas' ? [] : [{ label: preview.label, href: '#' + previewId }]),
-    { label: 'Under the hood', href: '#under-the-hood' },
+    { label: 'Features', href: '#under-the-hood' },
   ];
 
   useEffect(() => {
@@ -43,15 +43,12 @@ export function ProjectPage({ id, title, subtitle, intro, preview, features, pro
             <p className="project-subtitle">{subtitle}</p>
             <p className="project-intro">{intro}</p>
           </div>
-          <a className="project-hood-cue" href="#under-the-hood">
-            <span>
-              See under the hood
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M12 3v17M5 13l7 7 7-7" />
-              </svg>
-            </span>
-          </a>
           <div className="project-hero-preview">{preview.content}</div>
+          <a className="project-feature-cue" href="#under-the-hood" aria-label="Jump to project features">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 3v17M5 13l7 7 7-7" />
+            </svg>
+          </a>
         </section>
         <ProjectFeatures features={features} />
         <div className="project-next">

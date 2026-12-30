@@ -28,7 +28,6 @@
   align-items: flex-start;
   margin-inline: calc(50% - 48vw);
   min-height: calc(100svh - 72px);
-  padding-bottom: 7svh;
   color: white;
 }
 .project-back { margin-bottom: auto; }
@@ -72,31 +71,19 @@
   color: inherit;
 }
 .project-subtitle { max-width: 18ch; text-wrap: balance; }
-.project-hood-cue {
-  justify-self: end;
+.project-feature-cue {
+  display: grid;
+  place-items: center;
   align-self: end;
+  justify-self: end;
+  width: 44px;
+  height: 44px;
+  color: #d2d2d6;
 }
-.project-hood-cue span {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 20px;
-  border: 1px solid #ffffff70;
-  border-radius: 100px;
-  background: #141626cf;
-  font-size: clamp(15px, 1.1vw, 20px);
-  font-weight: 700;
-  letter-spacing: -.02em;
-  transition: border-color .2s, background-color .2s;
-}
-.project-hood-cue svg { color: #d2d2d6; }
-.project-hood-cue:is(:hover,:focus-visible) span {
-  animation-play-state: paused;
-  background: #292d44;
-  border-color: white;
-}
+.project-feature-cue:is(:hover, :focus-visible) { color: white; }
 @media (prefers-reduced-motion: no-preference) {
-  .project-hood-cue span { animation: project-cue-pulse 2.4s ease-in-out infinite; }
+  .project-feature-cue svg { animation: project-cue-pulse 2.4s ease-in-out infinite; }
+  .project-feature-cue:is(:hover, :focus-visible) svg { animation: none; }
 }
 @keyframes project-cue-pulse {
   30% { opacity: .76; transform: translateY(5px); }
@@ -108,7 +95,6 @@
   .project-hero {
     margin-inline: 0;
     min-height: auto;
-    padding-bottom: 36px;
   }
   .project-hero h1 { font-size: 17vw; margin-block: 10svh 7svh; }
   .cot-page .project-hero h1 { font-size: 12vw; }
@@ -158,7 +144,7 @@
     width: max-content;
     align-items: end;
   }
-  .project-hood-cue { grid-area: 5 / 2; margin-top: 12px; }
+  .project-feature-cue { grid-area: 5 / 2; }
   .project-hero-preview :is(.project-preview-caption, .ci-scanner-caption) { height: 44px; }
   .project-hero-preview {
     grid-area: 1 / 2 / 5;
@@ -184,22 +170,10 @@
   }
 }
 @media (width < 1024px) {
-  .project-hood-cue { margin-top: 32px; }
   .project-hero-preview { width: 100%; margin-top: 36px; }
-  .project-hero { padding-bottom: 0; }
 }
 
-.project-features {
-  padding-top: clamp(52px, 7vw, 104px);
-  touch-action: pan-y pinch-zoom;
-}
-.project-features h2 {
-  margin-bottom: clamp(24px, 4vw, 54px);
-  font-size: clamp(2.35rem, 5vw, 4.5rem);
-  line-height: 1;
-  font-weight: 400;
-  letter-spacing: -.065em;
-}
+.project-features { touch-action: pan-y pinch-zoom; }
 .project-feature-tabs {
   display: grid;
   grid-auto-flow: column;

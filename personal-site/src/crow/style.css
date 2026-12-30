@@ -8,7 +8,6 @@
   --crow-node: #1c1714;
 }
 
-.crow-page .project-features h2 span { color: var(--project-accent); }
 .crow-feature-art {
   display: grid;
   align-content: center;
