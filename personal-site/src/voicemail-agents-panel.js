@@ -43,11 +43,8 @@ template.innerHTML = `
       color:#f5f5f7;
       border:1px solid #ffffff12;
       border-radius:5px;
-      background:
-        linear-gradient(180deg,#080a0f14,#080a0f38 37%,transparent 65%,#06090d24),
-        linear-gradient(transparent 78%,#090b0fad),
-        radial-gradient(circle at 50% 45%,#05080c59 4cqw,#04060a8c 72cqw),
-        linear-gradient(108deg,#30232e,#15171e 38%,#11191d 76%,#263831);
+      background:#000;
+      padding-bottom:var(--caption-space, 0px);
     }
     .voice-copy { text-align:center; text-shadow:0 2px 24px #080a10af; }
     :host([hide-copy]) .voice-copy { display:none; }
