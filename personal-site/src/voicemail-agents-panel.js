@@ -1,103 +1,186 @@
-// Illustrative call playback. All timings are in milliseconds of visible time.
-const phases = [
-  { at: 0, title: 'Incoming call', detail: 'Your customer is calling',
-    icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3v6h6M22 3l-6 6"/><path d="M21 16.5v3a2 2 0 0 1-2.2 2 18 18 0 0 1-7.9-2.8 18 18 0 0 1-5.5-5.5 18 18 0 0 1-2.8-7.9A2 2 0 0 1 4.6 3h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 2L8.2 11a14 14 0 0 0 4.8 4.8l1.3-1.3a2 2 0 0 1 2-.6l3 .5a2 2 0 0 1 1.7 2.1z"/></svg>' },
-  { at: 2000, title: 'AI answered', detail: 'Helping your customer',
-    icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3a6 6 0 0 1 5 5M16 7a2 2 0 0 1 1 1"/><path d="M20 16.5v3a2 2 0 0 1-2.2 2 18 18 0 0 1-7.9-2.8 18 18 0 0 1-5.5-5.5 18 18 0 0 1-2.8-7.9A2 2 0 0 1 3.6 3h3a2 2 0 0 1 2 1.7l.5 3a2 2 0 0 1-.6 2L7.2 11a14 14 0 0 0 4.8 4.8l1.3-1.3a2 2 0 0 1 2-.6l3 .5a2 2 0 0 1 1.7 2.1z"/></svg>' },
-  { at: 6100, title: 'Meeting booked', detail: 'Tuesday · 10:00 AM',
-    icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18m-12 5 2 2 4-4"/></svg>' },
-  { at: 8600, title: 'Confirmation sent', detail: 'Customer and business notified',
-    icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 12 4 4 9-9m-3 9 2 2 7-7"/></svg>' },
+// Times are milliseconds of visible playback. Positions are percentages of the waveform.
+const stages = [
+  { at: 0, position: 8, status: 'Ringing', title: 'Phone Rings', detail: 'No one is available' },
+  { at: 3000, position: 35, status: 'In progress', title: 'AI picks up', detail: 'Assists caller like a person' },
+  { at: 7000, position: 62, status: 'Booked', title: 'Appointment booked', detail: 'Calendar and CRM updated - Tuesday, 10am' },
+  { at: 10000, position: 88, status: 'Completed', title: 'Confirmation sent', detail: 'Auto notify all parties' },
 ];
-const completion = 10600;
-const cycle = 12000;
+const completion = 12000;
+const cycle = 15000;
 
+function icon(path) {
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
+}
+
+const delivered = icon('M2 12l5 5L19 5M9 13l5 5 8-8');
 const template = document.createElement('template');
 template.innerHTML = `
-  <section class="voice-panel">
-    <div class="voice-copy">
-      <h3>Voicemail Agents</h3>
-      <p>Replace voicemail with an AI agent that answers client questions, books meetings, schedules follow-ups, and sends confirmations.</p>
-    </div>
-    <ol>
-      ${phases.map(phase => `
-        <li>
-          <span>${phase.icon}</span>
-          <div><strong>${phase.title}</strong><small>${phase.detail}</small></div>
+  <div class="demo">
+    <div class="audio">
+      <canvas></canvas>
+      <span class="timer">00:00 / 00:15</span>
+      <ol>
+        ${stages.map(stage => `<li>
+          <strong>${stage.title}</strong>
+          <small>${stage.detail}</small>
         </li>`).join('')}
-    </ol>
-    <canvas aria-hidden="true"></canvas>
-  </section>
+      </ol>
+    </div>
+    <div class="records">
+      <div class="live">
+        <section>
+          <header>Call record <span class="status">Ringing</span></header>
+          <div class="caller">
+            ${icon('M17 7a5 5 0 1 1-10 0 5 5 0 0 1 10 0M3 22a9 9 0 0 1 18 0')}
+            <div>
+              <div class="incoming"><strong>Incoming caller</strong><small>Unanswered call</small></div>
+              <div class="customer"><strong>New customer</strong><small>Appointment inquiry</small></div>
+            </div>
+          </div>
+          <div class="reveal"><div><div class="handler">Call handled by <span>AI assistant</span></div></div></div>
+          <div class="reveal"><div><div class="booking">
+            ${icon('M4 5h16a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2M7 2v5M17 2v5M2 10h20M8 15l3 3 5-5')}
+            <div>Appointment booked<small>Tuesday · 10:00 AM</small></div>
+          </div></div></div>
+        </section>
+        <div class="notice">
+          <div>${icon('M5 18a9 9 0 1 1 5 3l-7 1 2-4Z')} SMS · Customer ${delivered}</div>
+          <small>You're confirmed for Tuesday at 10 AM.</small>
+        </div>
+        <div class="notice">
+          <div>${icon('M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2M2 6l10 7L22 6')} Email · Business ${delivered}</div>
+          <small>New appointment booked.</small>
+        </div>
+      </div>
+    </div>
+  </div>
   <style>
-    :host { display:block; width:100%; container-type:inline-size; }
+    :host { display:block; container-type:inline-size; background:#000; }
     * { box-sizing:border-box; }
-    .voice-panel {
-      font-family:DM,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-      display:flex;
-      flex-direction:column;
-      justify-content:space-evenly;
-      width:100%;
-      aspect-ratio:3;
-      min-height:310px;
-      padding:0 5.4%;
-      color:#f5f5f7;
-      border:1px solid #ffffff12;
-      border-radius:5px;
-      background:#000;
-      padding-bottom:var(--caption-space, 0px);
-    }
-    .voice-copy { text-align:center; text-shadow:0 2px 24px #080a10af; }
-    :host([hide-copy]) .voice-copy { display:none; }
-    h3 { margin:0; font-size:clamp(26px,6.3cqi,85px); letter-spacing:-.055em; line-height:1.05; color:#f8f8fa; }
-    p { font-size:clamp(12px,1.65cqi,17px); font-weight:450; line-height:1.55; margin:12px auto 0; max-width:700px; color:#f0f0f1dd; }
-    ol { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.2cqw; list-style:none; padding:0; margin:0; }
-    li {
-      display:flex;
-      align-items:center;
-      gap:1cqw;
-      padding:clamp(8px,1.25cqw,26px);
-      border:1px solid #88efd338;
-      border-radius:clamp(7px,1.15cqw,16px);
-      background:#84dbc10b;
-      opacity:0;
-      transform:translateY(6px);
-      color:#d5dcdd;
-      font-size:clamp(12px,1.7cqw,24px);
-      line-height:1.16;
-      letter-spacing:-.025em;
-    }
-    li.revealed {
-      opacity:1;
-      transform:none;
-      transition:opacity .35s, transform .35s ease-out, border-color .3s, background-color .3s, color .3s;
-    }
-    li.current { color:white; background:#77e8bd1c; border-color:#8eeac58c; }
-    li span {
-      width:clamp(26px,3.8cqw,52px);
-      aspect-ratio:1;
-      flex:none;
+    .demo {
+      --mint:#8bdfcb;
+      --pad:clamp(14px,1.7cqw,34px);
       display:grid;
-      place-items:center;
-      color:#9af0d4;
-      background:#9af0d411;
-      border:1px solid #9af0d437;
-      border-radius:50%;
+      grid-template-columns:minmax(0, 3fr) minmax(0, 2fr);
+      align-items:center;
+      padding:var(--pad) var(--pad) var(--caption-space, var(--pad));
+      color:#eef5f2;
+      font:400 clamp(14px,1.48cqw,28px)/1.3 DM, sans-serif;
+      transition:opacity .35s;
     }
-    svg { width:56%; }
-    small { display:block; margin-top:.45em; color:#b9c8c6; font-size:.79em; letter-spacing:0; line-height:1.3; }
-    canvas { display:block; width:100%; height:clamp(32px,4.8cqw,84px); }
-    @container (max-width:700px) {
-      .voice-panel { padding-inline:3%; }
-      li { text-align:center; flex-direction:column; justify-content:center; gap:7px; padding:9px 1px; font-size:clamp(9px,2.8cqw,14px); }
-      small { display:none; }
+    .audio {
+      position:relative;
+      margin-right:3.5cqw;
+      font-size:clamp(13px,1.45cqw,28px);
+      --wave:clamp(32px,4cqw,76px);
     }
-    @container (max-width:600px) {
-      .voice-panel { aspect-ratio:1.65; }
-      .voice-copy { margin-inline:4%; }
-      p { font-size:12px; line-height:1.5; margin-top:10px; }
+    canvas { display:block; width:100%; height:var(--wave); }
+    .timer {
+      position:absolute;
+      top:calc(100% + 8px);
+      color:#94aaa3;
+      font:clamp(10px,.96cqw,17px)/1.2 monospace;
     }
-    @media (prefers-reduced-motion:reduce) { li.revealed { transition:none; } }
+    ol { list-style:none; margin:0; padding:0; }
+    li {
+      position:absolute;
+      left:var(--left);
+      width:var(--width);
+      color:#828885;
+      transition:color .4s;
+    }
+    li:nth-child(1) { --left:1%; --width:42%; }
+    li:nth-child(2) { --left:23%; --width:50%; }
+    li:nth-child(3) { --left:49%; --width:51%; }
+    li:nth-child(4) { --left:75%; --width:25%; }
+    li:nth-child(odd) { bottom:100%; padding-bottom:1.65em; }
+    li:nth-child(even) { top:100%; padding-top:1.65em; }
+    li::after {
+      content:"";
+      position:absolute;
+      left:var(--line);
+      width:1px;
+      height:.8em;
+      background:currentColor;
+    }
+    li:nth-child(odd)::after { bottom:.4em; }
+    li:nth-child(even)::after { top:.4em; }
+    small { display:block; font-size:.91em; margin-top:.28em; color:#b6c8c2; }
+    li small { font-size:max(11px,.74em); color:inherit; transition:color .4s; }
+    li.lit { color:#effff9; }
+    li.lit small, li.lit::after, svg, .handler span, .booking { color:var(--mint); }
+    .records { display:grid; align-items:start; }
+    .records > div { grid-area:1/1; min-width:0; }
+    .measure { visibility:hidden; }
+    section, .notice {
+      padding:var(--pad);
+      background:linear-gradient(115deg,#0a110e,#0d1712);
+      border:1px solid #29473d;
+      border-radius:clamp(10px,1cqw,20px);
+    }
+    header, .handler, .caller, .booking, .notice > div {
+      display:flex;
+      gap:.65em;
+      align-items:center;
+    }
+    header, .handler { justify-content:space-between; }
+    header { font-size:1.22em; padding-bottom:1.1em; border-bottom:1px solid #283e35; }
+    .status {
+      padding:.42em 1.2em;
+      font-size:.7em;
+      border-radius:99px;
+      background:#153728;
+      color:#94e5bc;
+      white-space:nowrap;
+    }
+    svg { width:1.25em; flex:none; }
+    .caller { font-size:1.23em; margin-top:1.1em; align-items:flex-start; }
+    .caller > div { display:grid; }
+    .caller > div > div { grid-area:1/1; transition:opacity .35s, transform .35s; }
+    .caller small { font-size:.8em; }
+    .customer, .answered .incoming { opacity:0; transform:translateY(4px); }
+    .answered .customer { opacity:1; transform:none; }
+    .handler, .booking { margin-top:1.45em; }
+    .booking { background:#87ebbb18; border-radius:8px; padding:.65em .85em; }
+    .reveal { display:grid; grid-template-rows:0fr; transition:grid-template-rows .4s ease, opacity .4s, transform .4s; }
+    .reveal > div { overflow:hidden; }
+    .reveal.show, .measure .reveal { grid-template-rows:1fr; }
+    .notice {
+      margin-top:.65em;
+      padding-block:.82em;
+      background:linear-gradient(115deg,#0c2119,#0c1914);
+      transition:opacity .4s, transform .4s;
+    }
+    .notice svg:last-child { margin-left:auto; }
+    .notice small { margin-top:.8em; }
+    .live :is(.notice,.reveal):not(.show) { opacity:0; transform:translateY(6px); }
+    .reset { opacity:0; }
+    .restart * { transition:none; }
+    :host([paused]) * { transition:none; }
+    @container (max-width:820px) {
+      .demo { grid-template-columns:1fr; padding:0 var(--pad) var(--pad); }
+      .audio { margin:8em 0 8em; font-size:clamp(12px,3.1cqw,16px); }
+      li:nth-child(2) { --left:24%; --width:37%; }
+      li:nth-child(4) { --left:64%; --width:36%; text-align:right; }
+      .timer { font-size:clamp(9px,2.4cqw,12px); }
+      .records { width:min(100%,480px); justify-self:center; }
+      header { padding-bottom:.65em; }
+      .caller, .handler, .booking { margin-top:.8em; }
+      .notice small { margin-top:.4em; }
+    }
+    @container (min-width:420px) and (max-width:820px) {
+      .audio { margin-block:6em; }
+    }
+    @media (prefers-reduced-motion:reduce) {
+      * { transition:none !important; }
+    }
   </style>`;
+
+// Reserve the completed height outside the visible card, including any wrapped text.
+const measure = template.content.querySelector('.live').cloneNode(true);
+measure.className = 'measure';
+measure.setAttribute('aria-hidden', 'true');
+template.content.querySelector('.records').append(measure);
 
 // Fixed syllable peaks and gaps, sampled at the panel's current resolution.
 const peaks = [
@@ -118,27 +201,51 @@ class VoicemailAgentsPanel extends HTMLElement {
   connectedCallback() {
     const canvas = this.shadowRoot.querySelector('canvas');
     const ctx = canvas.getContext('2d');
-    const cards = [...this.shadowRoot.querySelectorAll('li')];
+    const demo = this.shadowRoot.querySelector('.demo');
+    const labels = [...demo.querySelectorAll('li')];
+    const record = demo.querySelector('.live');
+    const status = record.querySelector('.status');
+    const timer = demo.querySelector('.timer');
+    const reveals = record.querySelectorAll('.reveal');
+    const notices = record.querySelectorAll('.notice');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
-    let width, height, bars, centers;
-    let elapsed = 0, previous = 0, frame = 0, visible = false, active = -1;
+    let width, height, bars;
+    let elapsed = 0, previous = 0, frame = 0, visible = false;
+    let active = -1, seconds = -1, lastX = -1;
 
     function render() {
-      const time = motion.matches ? completion : elapsed % cycle;
-      const stage = phases.findLastIndex(phase => time >= phase.at);
+      const time = motion.matches ? cycle : elapsed % cycle;
+      const stage = stages.findLastIndex(item => time >= item.at);
       if (stage !== active) {
-        cards.forEach((card, i) => {
-          card.classList.toggle('revealed', i <= stage);
-          card.classList.toggle('current', i === stage);
-        });
+        status.textContent = stages[stage].status;
+        record.classList.toggle('answered', stage >= 1);
+        reveals[0].classList.toggle('show', stage >= 1);
+        reveals[1].classList.toggle('show', stage >= 2);
+        notices[0].classList.toggle('show', stage >= 3);
         active = stage;
       }
+      notices[1].classList.toggle('show', time >= 11000);
+      demo.classList.toggle('reset', !motion.matches && time >= cycle - 350);
+      labels.forEach((label, index) => {
+        label.classList.toggle('lit', index <= stage && time >= 350);
+      });
 
-      // Interpolate between card centers, then run to the right edge.
-      const start = phases[stage].at;
-      const end = phases[stage + 1]?.at ?? completion;
-      const fraction = Math.min(1, (time - start) / (end - start));
-      const x = centers[stage] + (centers[stage + 1] - centers[stage]) * fraction;
+      demo.classList.toggle('restart', time < 350);
+      const nextSecond = time >= cycle - 450 ? 15 : Math.floor(time / 1000);
+      if (nextSecond !== seconds) {
+        seconds = nextSecond;
+        timer.textContent = '00:' + String(seconds).padStart(2, '0') + ' / 00:15';
+      }
+
+      // Follow the annotated positions, then hold the fully lit waveform.
+      const current = stages[stage];
+      const next = stages[stage + 1];
+      const start = Math.max(350, current.at);
+      const fraction = Math.min(1, Math.max(0, time - start) / ((next?.at ?? completion) - start));
+      const position = current.position + ((next?.position ?? 100) - current.position) * fraction;
+      const x = width * position / 100 * Math.min(1, time / 350);
+      if (x === lastX) return;
+      lastX = x;
       ctx.clearRect(0, 0, width, height);
       ctx.fillStyle = '#344745';
       ctx.fill(bars);
@@ -149,17 +256,6 @@ class VoicemailAgentsPanel extends HTMLElement {
       ctx.fillStyle = '#8bdfcb';
       ctx.fill(bars);
       ctx.restore();
-      if (time < completion) {
-        ctx.save();
-        ctx.clip(bars);
-        const glow = ctx.createLinearGradient(x - 12, 0, x + 12, 0);
-        glow.addColorStop(0, 'transparent');
-        glow.addColorStop(.5, '#caffee');
-        glow.addColorStop(1, 'transparent');
-        ctx.fillStyle = glow;
-        ctx.fillRect(x - 12, 0, 24, height);
-        ctx.restore();
-      }
     }
 
     function resize() {
@@ -170,11 +266,11 @@ class VoicemailAgentsPanel extends HTMLElement {
       canvas.width = Math.round(width * ratio);
       canvas.height = Math.round(height * ratio);
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-      centers = cards.map(card => {
-        const rect = card.getBoundingClientRect();
-        return rect.left + rect.width / 2 - bounds.left;
+      lastX = -1;
+      labels.forEach((label, index) => {
+        const offset = width * stages[index].position / 100 - label.offsetLeft;
+        label.style.setProperty('--line', offset + 'px');
       });
-      centers.push(width);
       bars = new Path2D();
       const count = Math.max(1, Math.min(180, Math.floor(width / 3.5)));
       const pitch = width / count;
@@ -186,11 +282,7 @@ class VoicemailAgentsPanel extends HTMLElement {
         const h = Math.max(thickness, height * amplitude * (.85 + .15 * Math.sin(i * 2.4)));
         bars.roundRect((i + .5) * pitch - thickness / 2, (height - h) / 2, thickness, h, thickness / 2);
       }
-      if (visible || motion.matches || elapsed) render();
-      else {
-        ctx.fillStyle = '#344745';
-        ctx.fill(bars);
-      }
+      render();
     }
 
     function tick(now) {
@@ -201,8 +293,8 @@ class VoicemailAgentsPanel extends HTMLElement {
     }
     const sync = () => {
       cancelAnimationFrame(frame);
-      if (motion.matches) render();
-      else if (visible && !document.hidden && !this.hasAttribute('paused')) {
+      render();
+      if (!motion.matches && visible && !document.hidden && !this.hasAttribute('paused')) {
         previous = performance.now();
         frame = requestAnimationFrame(tick);
       }

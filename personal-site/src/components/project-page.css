@@ -159,12 +159,7 @@
     width: min(100%, 100cqh - 48px);
     margin-inline: auto 0;
   }
-  @container (height < 365px) {
-    .voicemail-page .project-preview-art { zoom: .75; }
-  }
-  @container (height < 290px) {
-    .voicemail-page .project-preview-art { zoom: .55; }
-  }
+  .voicemail-page .project-hero-preview { container-type: inline-size; }
   .project-hero-preview :is(.project-preview-caption, .ci-scanner-caption) {
     font-size: clamp(.68rem, 2.5cqw, .85rem);
   }
