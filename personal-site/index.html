@@ -20,24 +20,6 @@
   </head>
   <body>
     <header>
-      <nav aria-label="About GPTechnologies">
-        <button popovertarget="about">Who</button>
-        <div id="about" popover>
-          <strong>Who is GPTechnologies?</strong>
-          <p>by Jai Mangat</p>
-        </div>
-        <button popovertarget="products">What</button>
-        <div id="products" popover>
-          <strong>What is GPTechnologies?</strong>
-          <p>A collection of AI projects for businesses and traders.</p>
-        </div>
-        <button popovertarget="contact-info">Where</button>
-        <div id="contact-info" popover>
-          <strong>Where can I reach GPTechnologies?</strong>
-          <a href="mailto:jmangat@gptechnologies.ai">jmangat@gptechnologies.ai ↗</a>
-          <p>Based in NY</p>
-        </div>
-      </nav>
       <div class="hero-center">
         <h1><a href="#projects" aria-label="GPTechnologies — view projects">GPTechnologies</a></h1>
         <a class="scroll-cue" href="#projects">
@@ -52,10 +34,12 @@
     </header>
     <main id="projects" aria-labelledby="work-title" tabindex="-1">
       <h2 id="work-title">Our Work</h2>
-      <a class="panel voice" href="/work/voicemail" aria-label="Explore Voicemail Agent">
-        <voicemail-agents-panel>
-          <img class="art" src="/VoicemailAgentPanel.png" alt="Voicemail Agents — AI call answering, booking, follow-ups and confirmations" />
-        </voicemail-agents-panel>
+      <a class="panel voice" href="/work/voicemail">
+        <voicemail-agents-panel hide-copy aria-hidden="true"></voicemail-agents-panel>
+        <div>
+          <h3>Voicemail Agents</h3>
+          <p>Stop sending people to voicemail</p>
+        </div>
       </a>
       <a class="panel scanner" href="/work/chainideas">
         <span class="scanner-demo" aria-hidden="true">

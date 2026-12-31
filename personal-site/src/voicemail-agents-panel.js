@@ -50,6 +50,7 @@ template.innerHTML = `
         linear-gradient(108deg,#30232e,#15171e 38%,#11191d 76%,#263831);
     }
     .voice-copy { text-align:center; text-shadow:0 2px 24px #080a10af; }
+    :host([hide-copy]) .voice-copy { display:none; }
     h3 { margin:0; font-size:clamp(26px,6.3cqi,85px); letter-spacing:-.055em; line-height:1.05; color:#f8f8fa; }
     p { font-size:clamp(12px,1.65cqi,17px); font-weight:450; line-height:1.55; margin:12px auto 0; max-width:700px; color:#f0f0f1dd; }
     ol { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1.2cqw; list-style:none; padding:0; margin:0; }
