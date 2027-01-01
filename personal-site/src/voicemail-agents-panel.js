@@ -1,9 +1,9 @@
 // Times are milliseconds of visible playback. Positions are percentages of the waveform.
 const stages = [
-  { at: 0, position: 8, status: 'Ringing', title: 'Phone Rings', detail: 'No one is available' },
-  { at: 3000, position: 35, status: 'In progress', title: 'AI picks up', detail: 'Assists caller like a person' },
-  { at: 7000, position: 62, status: 'Booked', title: 'Appointment booked', detail: 'Calendar and CRM updated - Tuesday, 10am' },
-  { at: 10000, position: 88, status: 'Completed', title: 'Confirmation sent', detail: 'Auto notify all parties' },
+  { at: 0, position: 8, title: 'Phone Rings', detail: 'No one is available' },
+  { at: 3000, position: 35, title: 'AI picks up', detail: 'Assists caller like a person' },
+  { at: 7000, position: 62, title: 'Appointment booked', detail: 'Calendar and CRM updated - Tuesday, 10am' },
+  { at: 10000, position: 88, title: 'Confirmation sent', detail: 'Auto notify all parties' },
 ];
 const completion = 12000;
 const cycle = 15000;
@@ -26,31 +26,28 @@ template.innerHTML = `
         </li>`).join('')}
       </ol>
     </div>
-    <div class="records">
-      <div class="live">
-        <section>
-          <header>Call record <span class="status">Ringing</span></header>
-          <div class="caller">
-            ${icon('M17 7a5 5 0 1 1-10 0 5 5 0 0 1 10 0M3 22a9 9 0 0 1 18 0')}
-            <div>
-              <div class="incoming"><strong>Incoming caller</strong><small>Unanswered call</small></div>
-              <div class="customer"><strong>New customer</strong><small>Appointment inquiry</small></div>
-            </div>
-          </div>
-          <div class="reveal"><div><div class="handler">Call handled by <span>AI assistant</span></div></div></div>
-          <div class="reveal"><div><div class="booking">
-            ${icon('M4 5h16a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2M7 2v5M17 2v5M2 10h20M8 15l3 3 5-5')}
-            <div>Appointment booked<small>Tuesday · 10:00 AM</small></div>
-          </div></div></div>
-        </section>
-        <div class="notice">
-          <div>${icon('M5 18a9 9 0 1 1 5 3l-7 1 2-4Z')} SMS · Customer ${delivered}</div>
-          <small>You're confirmed for Tuesday at 10 AM.</small>
-        </div>
-        <div class="notice">
-          <div>${icon('M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2M2 6l10 7L22 6')} Email · Business ${delivered}</div>
-          <small>New appointment booked.</small>
-        </div>
+    <div class="timeline">
+      <div class="action">
+        ${icon('M6 3H3a1 1 0 0 0-1 1c0 10 8 18 18 18a1 1 0 0 0 1-1v-4l-5-2-2 2a15 15 0 0 1-7-7l2-2-2-5Z M21 3l-7 7m0-6v6h6')}
+        <strong>Incoming call</strong><span>No answer</span>
+      </div>
+      <div class="action">
+        ${icon('M3 14v-2a9 9 0 0 1 18 0v5a4 4 0 0 1-4 4h-4M3 12h4v6H5a2 2 0 0 1-2-2ZM21 12h-4v6h4')}
+        <strong>AI answered</strong><span>Appointment inquiry</span>
+      </div>
+      <div class="action booking">
+        ${icon('M4 5h16a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2M7 2v5M17 2v5M2 10h20M8 15l3 3 5-5')}
+        <strong>Appointment booked</strong><span>Tuesday · 10:00 AM</span>
+      </div>
+      <div class="notice">
+        ${icon('M5 18a9 9 0 1 1 5 3l-7 1 2-4Z')}
+        <div>SMS · Customer<small>You're confirmed for Tuesday at 10 AM.</small></div>
+        ${delivered}
+      </div>
+      <div class="notice">
+        ${icon('M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2M2 6l10 7L22 6')}
+        <div>Email · Business<small>New appointment booked.</small></div>
+        ${delivered}
       </div>
     </div>
   </div>
@@ -62,7 +59,7 @@ template.innerHTML = `
       --pad:clamp(14px,1.7cqw,34px);
       display:grid;
       grid-template-columns:minmax(0, 3fr) minmax(0, 2fr);
-      align-items:center;
+      align-items:end;
       padding:var(--pad) var(--pad) var(--caption-space, var(--pad));
       color:#eef5f2;
       font:400 clamp(14px,1.48cqw,28px)/1.3 DM, sans-serif;
@@ -70,20 +67,23 @@ template.innerHTML = `
     }
     .audio {
       position:relative;
-      margin-right:3.5cqw;
+      display:grid;
+      grid-template-columns:minmax(0,1fr);
+      margin:0 3.5cqw .25em 0;
       font-size:clamp(13px,1.45cqw,28px);
       --wave:clamp(32px,4cqw,76px);
     }
-    canvas { display:block; width:100%; height:var(--wave); }
+    canvas { grid-area:2/1; display:block; width:100%; height:var(--wave); }
     .timer {
       position:absolute;
-      top:calc(100% + 8px);
+      grid-area:3/1;
+      top:8px;
       color:#94aaa3;
       font:clamp(10px,.96cqw,17px)/1.2 monospace;
     }
-    ol { list-style:none; margin:0; padding:0; }
+    ol { display:contents; list-style:none; }
     li {
-      position:absolute;
+      position:relative;
       left:var(--left);
       width:var(--width);
       color:#828885;
@@ -93,8 +93,8 @@ template.innerHTML = `
     li:nth-child(2) { --left:23%; --width:50%; }
     li:nth-child(3) { --left:49%; --width:51%; }
     li:nth-child(4) { --left:75%; --width:25%; }
-    li:nth-child(odd) { bottom:100%; padding-bottom:1.65em; }
-    li:nth-child(even) { top:100%; padding-top:1.65em; }
+    li:nth-child(odd) { grid-area:1/1; align-self:end; padding-bottom:1.65em; }
+    li:nth-child(even) { grid-area:3/1; align-self:start; padding-top:1.65em; }
     li::after {
       content:"";
       position:absolute;
@@ -108,79 +108,59 @@ template.innerHTML = `
     small { display:block; font-size:.91em; margin-top:.28em; color:#b6c8c2; }
     li small { font-size:max(11px,.74em); color:inherit; transition:color .4s; }
     li.lit { color:#effff9; }
-    li.lit small, li.lit::after, svg, .handler span, .booking { color:var(--mint); }
-    .records { display:grid; align-items:start; }
-    .records > div { grid-area:1/1; min-width:0; }
-    .measure { visibility:hidden; }
-    section, .notice {
-      padding:var(--pad);
-      background:linear-gradient(115deg,#0a110e,#0d1712);
-      border:1px solid #29473d;
-      border-radius:clamp(10px,1cqw,20px);
+    li.lit small, li.lit::after, svg { color:var(--mint); }
+    .timeline {
+      display:grid;
+      font-size:clamp(13px,1.25cqw,24px);
+      line-height:1.25;
     }
-    header, .handler, .caller, .booking, .notice > div {
-      display:flex;
-      gap:.65em;
+    .timeline > div {
+      display:grid;
+      grid-template-columns:auto 1fr auto;
       align-items:center;
-    }
-    header, .handler { justify-content:space-between; }
-    header { font-size:1.22em; padding-bottom:1.1em; border-bottom:1px solid #283e35; }
-    .status {
-      padding:.42em 1.2em;
-      font-size:.7em;
-      border-radius:99px;
-      background:#153728;
-      color:#94e5bc;
-      white-space:nowrap;
-    }
-    svg { width:1.25em; flex:none; }
-    .caller { font-size:1.23em; margin-top:1.1em; align-items:flex-start; }
-    .caller > div { display:grid; }
-    .caller > div > div { grid-area:1/1; transition:opacity .35s, transform .35s; }
-    .caller small { font-size:.8em; }
-    .customer, .answered .incoming { opacity:0; transform:translateY(4px); }
-    .answered .customer { opacity:1; transform:none; }
-    .handler, .booking { margin-top:1.45em; }
-    .booking { background:#87ebbb18; border-radius:8px; padding:.65em .85em; }
-    .reveal { display:grid; grid-template-rows:0fr; transition:grid-template-rows .4s ease, opacity .4s, transform .4s; }
-    .reveal > div { overflow:hidden; }
-    .reveal.show, .measure .reveal { grid-template-rows:1fr; }
-    .notice {
-      margin-top:.65em;
-      padding-block:.82em;
-      background:linear-gradient(115deg,#0c2119,#0c1914);
+      column-gap:.75em;
       transition:opacity .4s, transform .4s;
     }
-    .notice svg:last-child { margin-left:auto; }
-    .notice small { margin-top:.8em; }
-    .live :is(.notice,.reveal):not(.show) { opacity:0; transform:translateY(6px); }
+    .timeline > div:not(.show) { opacity:0; transform:translateY(5px); }
+    svg { width:1.25em; }
+    .action {
+      position:relative;
+      padding:.48em .85em;
+    }
+    .action + .action::before {
+      content:"";
+      position:absolute;
+      left:calc(1.475em - .5px);
+      top:-.35em;
+      height:.7em;
+      width:1px;
+      background:#396355;
+    }
+    .action span { color:#b6c8c2; font-size:.92em; text-align:right; }
+    .action.booking span { color:var(--mint); }
+    .notice {
+      margin-top:.55em;
+      padding:.55em .85em;
+      background:linear-gradient(115deg,#0c2119,#0c1914);
+      border:1px solid #29473d;
+      border-radius:.65em;
+    }
+    .notice small { margin-top:.15em; }
     .reset { opacity:0; }
     .restart * { transition:none; }
     :host([paused]) * { transition:none; }
     @container (max-width:820px) {
-      .demo { grid-template-columns:1fr; padding:0 var(--pad) var(--pad); }
-      .audio { margin:8em 0 8em; font-size:clamp(12px,3.1cqw,16px); }
+      .demo { grid-template-columns:minmax(0,1fr); padding:24px var(--pad) var(--pad); gap:24px; }
+      .audio { margin:0; font-size:clamp(12px,3.1cqw,16px); }
       li:nth-child(2) { --left:24%; --width:37%; }
       li:nth-child(4) { --left:64%; --width:36%; text-align:right; }
       .timer { font-size:clamp(9px,2.4cqw,12px); }
-      .records { width:min(100%,480px); justify-self:center; }
-      header { padding-bottom:.65em; }
-      .caller, .handler, .booking { margin-top:.8em; }
-      .notice small { margin-top:.4em; }
-    }
-    @container (min-width:420px) and (max-width:820px) {
-      .audio { margin-block:6em; }
+      .timeline { width:min(100%,480px); justify-self:center; font-size:clamp(13px,3.6cqw,16px); }
     }
     @media (prefers-reduced-motion:reduce) {
       * { transition:none !important; }
     }
   </style>`;
-
-// Reserve the completed height outside the visible card, including any wrapped text.
-const measure = template.content.querySelector('.live').cloneNode(true);
-measure.className = 'measure';
-measure.setAttribute('aria-hidden', 'true');
-template.content.querySelector('.records').append(measure);
 
 // Fixed syllable peaks and gaps, sampled at the panel's current resolution.
 const peaks = [
@@ -203,11 +183,9 @@ class VoicemailAgentsPanel extends HTMLElement {
     const ctx = canvas.getContext('2d');
     const demo = this.shadowRoot.querySelector('.demo');
     const labels = [...demo.querySelectorAll('li')];
-    const record = demo.querySelector('.live');
-    const status = record.querySelector('.status');
     const timer = demo.querySelector('.timer');
-    const reveals = record.querySelectorAll('.reveal');
-    const notices = record.querySelectorAll('.notice');
+    const actions = demo.querySelectorAll('.action');
+    const notices = demo.querySelectorAll('.notice');
     const motion = matchMedia('(prefers-reduced-motion: reduce)');
     let width, height, bars;
     let elapsed = 0, previous = 0, frame = 0, visible = false;
@@ -217,10 +195,7 @@ class VoicemailAgentsPanel extends HTMLElement {
       const time = motion.matches ? cycle : elapsed % cycle;
       const stage = stages.findLastIndex(item => time >= item.at);
       if (stage !== active) {
-        status.textContent = stages[stage].status;
-        record.classList.toggle('answered', stage >= 1);
-        reveals[0].classList.toggle('show', stage >= 1);
-        reveals[1].classList.toggle('show', stage >= 2);
+        actions.forEach((action, index) => action.classList.toggle('show', index <= stage));
         notices[0].classList.toggle('show', stage >= 3);
         active = stage;
       }

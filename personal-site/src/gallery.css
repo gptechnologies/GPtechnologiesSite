@@ -120,6 +120,16 @@ main {
   isolation: isolate;
   aspect-ratio: 1;
   overflow: hidden;
+  border-radius: 6px;
+}
+.panel::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 1px solid #ffffff38;
+  border-radius: inherit;
+  pointer-events: none;
+  z-index: 1;
 }
 .panel:focus-visible { outline-offset: -3px; }
 .voice { grid-column: 1/-1; aspect-ratio: auto; background: #000; }
@@ -176,7 +186,7 @@ a.panel::before {
     backdrop-filter: blur(4px);
   }
   .voice > div { right: 40%; padding-right: var(--caption-inset); }
-  .voice voicemail-agents-panel { --caption-space: clamp(76px, 6vw, 110px); }
+  .voice voicemail-agents-panel { --caption-space: clamp(90px, 7.5vw, 136px); }
 }
 @media (max-width: 820px) {
   main { grid-template-columns: minmax(0, 1fr); }
