@@ -180,7 +180,10 @@ a.panel::before {
     row-gap: 0;
   }
   .panel:not(:hover,:focus-visible) p { opacity: 0; }
-  .panel:not(.voice) :is(h3, p) {
+  .panel:is(.scanner, .escrow) h3 {
+    text-shadow: 0 1px 3px #000;
+  }
+  .panel.charts h3, .panel:not(.voice) p {
     justify-self: start;
     -webkit-backdrop-filter: blur(4px);
     backdrop-filter: blur(4px);

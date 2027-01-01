@@ -1,12 +1,18 @@
-// Times are milliseconds of visible playback. Positions are percentages of the waveform.
+// Milestone times are milliseconds of visible playback.
 const stages = [
-  { at: 0, position: 8, title: 'Phone Rings', detail: 'No one is available' },
-  { at: 3000, position: 35, title: 'AI picks up', detail: 'Assists caller like a person' },
-  { at: 7000, position: 62, title: 'Appointment booked', detail: 'Calendar and CRM updated - Tuesday, 10am' },
-  { at: 10000, position: 88, title: 'Confirmation sent', detail: 'Auto notify all parties' },
+  { at: 0, title: 'Phone Rings', detail: 'No one is available' },
+  { at: 3000, title: 'AI picks up', detail: 'Assists caller like a person' },
+  { at: 7000, title: 'Appointment booked', detail: 'Calendar and CRM updated - Tuesday, 10am' },
+  { at: 10000, title: 'Confirmation sent', detail: 'Auto notify all parties' },
 ];
-const completion = 12000;
+const waveformDuration = 12000;
+const firstMarker = 350;
 const cycle = 15000;
+const durationLabel = formatTime(waveformDuration / 1000);
+
+function formatTime(seconds) {
+  return '00:' + String(seconds).padStart(2, '0');
+}
 
 function icon(path) {
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
@@ -18,7 +24,7 @@ template.innerHTML = `
   <div class="demo">
     <div class="audio">
       <canvas></canvas>
-      <span class="timer">00:00 / 00:15</span>
+      <span class="timer">00:00 / ${durationLabel}</span>
       <ol>
         ${stages.map(stage => `<li>
           <strong>${stage.title}</strong>
@@ -202,23 +208,19 @@ class VoicemailAgentsPanel extends HTMLElement {
       notices[1].classList.toggle('show', time >= 11000);
       demo.classList.toggle('reset', !motion.matches && time >= cycle - 350);
       labels.forEach((label, index) => {
-        label.classList.toggle('lit', index <= stage && time >= 350);
+        label.classList.toggle('lit', index <= stage && time >= firstMarker);
       });
 
       demo.classList.toggle('restart', time < 350);
-      const nextSecond = time >= cycle - 450 ? 15 : Math.floor(time / 1000);
+      // The final three seconds hold the completed call.
+      const playback = Math.min(time, waveformDuration);
+      const nextSecond = Math.floor(playback / 1000);
       if (nextSecond !== seconds) {
         seconds = nextSecond;
-        timer.textContent = '00:' + String(seconds).padStart(2, '0') + ' / 00:15';
+        timer.textContent = formatTime(seconds) + ' / ' + durationLabel;
       }
 
-      // Follow the annotated positions, then hold the fully lit waveform.
-      const current = stages[stage];
-      const next = stages[stage + 1];
-      const start = Math.max(350, current.at);
-      const fraction = Math.min(1, Math.max(0, time - start) / ((next?.at ?? completion) - start));
-      const position = current.position + ((next?.position ?? 100) - current.position) * fraction;
-      const x = width * position / 100 * Math.min(1, time / 350);
+      const x = width * playback / waveformDuration;
       if (x === lastX) return;
       lastX = x;
       ctx.clearRect(0, 0, width, height);
@@ -243,7 +245,8 @@ class VoicemailAgentsPanel extends HTMLElement {
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       lastX = -1;
       labels.forEach((label, index) => {
-        const offset = width * stages[index].position / 100 - label.offsetLeft;
+        const markerTime = Math.max(firstMarker, stages[index].at);
+        const offset = width * markerTime / waveformDuration - label.offsetLeft;
         label.style.setProperty('--line', offset + 'px');
       });
       bars = new Path2D();
