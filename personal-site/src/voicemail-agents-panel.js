@@ -1,58 +1,68 @@
-// Milestone times are milliseconds of visible playback.
+// Times are in milliseconds. Each marker sits at a percentage of the waveform.
 const stages = [
-  { at: 0, title: 'Phone Rings', detail: 'No one is available' },
-  { at: 3000, title: 'AI picks up', detail: 'Assists caller like a person' },
-  { at: 7000, title: 'Appointment booked', detail: 'Calendar and CRM updated - Tuesday, 10am' },
-  { at: 10000, title: 'Confirmation sent', detail: 'Auto notify all parties' },
+  {
+    at: 0, position: 9, title: 'Phone Rings', detail: 'No one is available',
+    action: 'Incoming call', result: 'No answer',
+  },
+  {
+    at: 2000, position: 33, title: 'AI picks up', detail: 'Assists caller like a person',
+    action: 'AI answered', result: 'Appointment inquiry',
+  },
+  {
+    at: 5000, position: 58, title: 'Appointment booked', detail: 'Calendar and CRM updated - Tuesday, 10am',
+    action: 'Appointment booked', result: 'Tuesday · 10:00 AM',
+  },
+  {
+    at: 8000, position: 83, title: 'Confirmation sent', detail: 'Auto notify all parties',
+    action: 'Confirmation sent', result: 'SMS + email sent',
+  },
 ];
-const waveformDuration = 12000;
-const firstMarker = 350;
-const cycle = 15000;
-const durationLabel = formatTime(waveformDuration / 1000);
+const cycle = 12000;
+const fade = 250;
+const waveformEnd = cycle - 2 * fade;
 
-function formatTime(seconds) {
-  return '00:' + String(seconds).padStart(2, '0');
+function formatTime(milliseconds) {
+  return '00:' + String(Math.floor(milliseconds / 1000)).padStart(2, '0');
 }
 
 function icon(path) {
   return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${path}"/></svg>`;
 }
 
-const delivered = icon('M2 12l5 5L19 5M9 13l5 5 8-8');
+const delivered = icon('M4 12l5 5L20 6');
 const template = document.createElement('template');
 template.innerHTML = `
   <div class="demo">
     <div class="audio">
-      <canvas></canvas>
-      <span class="timer">00:00 / ${durationLabel}</span>
-      <ol>
-        ${stages.map(stage => `<li>
-          <strong>${stage.title}</strong>
-          <small>${stage.detail}</small>
-        </li>`).join('')}
-      </ol>
+      <div class="captions">
+        ${stages.map(stage => `
+          <div class="caption">
+            <strong>${stage.title}</strong>
+            <span>${stage.detail}</span>
+          </div>`).join('')}
+      </div>
+      <div class="wave">
+        <canvas></canvas>
+        ${stages.map((stage, index) => `
+          <span class="tag" style="left:${stage.position}%">${index + 1}</span>`).join('')}
+      </div>
+      <div class="timer">00:00 / ${formatTime(cycle)}</div>
     </div>
     <div class="timeline">
-      <div class="action">
-        ${icon('M6 3H3a1 1 0 0 0-1 1c0 10 8 18 18 18a1 1 0 0 0 1-1v-4l-5-2-2 2a15 15 0 0 1-7-7l2-2-2-5Z M21 3l-7 7m0-6v6h6')}
-        <strong>Incoming call</strong><span>No answer</span>
-      </div>
-      <div class="action">
-        ${icon('M3 14v-2a9 9 0 0 1 18 0v5a4 4 0 0 1-4 4h-4M3 12h4v6H5a2 2 0 0 1-2-2ZM21 12h-4v6h4')}
-        <strong>AI answered</strong><span>Appointment inquiry</span>
-      </div>
-      <div class="action booking">
-        ${icon('M4 5h16a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2M7 2v5M17 2v5M2 10h20M8 15l3 3 5-5')}
-        <strong>Appointment booked</strong><span>Tuesday · 10:00 AM</span>
-      </div>
+      ${stages.map((stage, index) => `
+        <div class="action">
+          <span class="tag">${index + 1}</span>
+          <strong>${stage.action}</strong>
+          <span class="result">${stage.result}</span>
+        </div>`).join('')}
       <div class="notice">
-        ${icon('M5 18a9 9 0 1 1 5 3l-7 1 2-4Z')}
+        ${icon('M5 18a9 9 0 1 1 5 3l-7 1 2-4Z M8 12h.1M12 12h.1M16 12h.1')}
         <div>SMS · Customer<small>You're confirmed for Tuesday at 10 AM.</small></div>
         ${delivered}
       </div>
       <div class="notice">
         ${icon('M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2M2 6l10 7L22 6')}
-        <div>Email · Business<small>New appointment booked.</small></div>
+        <div>Email · Business<small>New appointment booked: Tuesday at 10 AM.</small></div>
         ${delivered}
       </div>
     </div>
@@ -61,110 +71,95 @@ template.innerHTML = `
     :host { display:block; container-type:inline-size; background:#000; }
     * { box-sizing:border-box; }
     .demo {
-      --mint:#8bdfcb;
-      --pad:clamp(14px,1.7cqw,34px);
+      --mint:#80efd1;
+      --pad:clamp(14px,1.75cqw,36px);
+      --tag:1.36em;
+      --gap:.86em;
       display:grid;
-      grid-template-columns:minmax(0, 3fr) minmax(0, 2fr);
-      align-items:end;
-      padding:var(--pad) var(--pad) var(--caption-space, var(--pad));
-      color:#eef5f2;
-      font:400 clamp(14px,1.48cqw,28px)/1.3 DM, sans-serif;
-      transition:opacity .35s;
-    }
-    .audio {
-      position:relative;
-      display:grid;
-      grid-template-columns:minmax(0,1fr);
-      margin:0 3.5cqw .25em 0;
-      font-size:clamp(13px,1.45cqw,28px);
-      --wave:clamp(32px,4cqw,76px);
-    }
-    canvas { grid-area:2/1; display:block; width:100%; height:var(--wave); }
-    .timer {
-      position:absolute;
-      grid-area:3/1;
-      top:8px;
-      color:#94aaa3;
-      font:clamp(10px,.96cqw,17px)/1.2 monospace;
-    }
-    ol { display:contents; list-style:none; }
-    li {
-      position:relative;
-      left:var(--left);
-      width:var(--width);
-      color:#828885;
-      transition:color .4s;
-    }
-    li:nth-child(1) { --left:1%; --width:42%; }
-    li:nth-child(2) { --left:23%; --width:50%; }
-    li:nth-child(3) { --left:49%; --width:51%; }
-    li:nth-child(4) { --left:75%; --width:25%; }
-    li:nth-child(odd) { grid-area:1/1; align-self:end; padding-bottom:1.65em; }
-    li:nth-child(even) { grid-area:3/1; align-self:start; padding-top:1.65em; }
-    li::after {
-      content:"";
-      position:absolute;
-      left:var(--line);
-      width:1px;
-      height:.8em;
-      background:currentColor;
-    }
-    li:nth-child(odd)::after { bottom:.4em; }
-    li:nth-child(even)::after { top:.4em; }
-    small { display:block; font-size:.91em; margin-top:.28em; color:#b6c8c2; }
-    li small { font-size:max(11px,.74em); color:inherit; transition:color .4s; }
-    li.lit { color:#effff9; }
-    li.lit small, li.lit::after, svg { color:var(--mint); }
-    .timeline {
-      display:grid;
-      font-size:clamp(13px,1.25cqw,24px);
-      line-height:1.25;
-    }
-    .timeline > div {
-      display:grid;
-      grid-template-columns:auto 1fr auto;
+      grid-template-columns:minmax(0, 1.2fr) minmax(0, 1fr);
       align-items:center;
-      column-gap:.75em;
-      transition:opacity .4s, transform .4s;
+      gap:3cqw;
+      padding:calc(1.6 * var(--pad)) var(--pad) var(--caption-space, var(--pad));
+      color:#f6f6f6;
+      font:400 clamp(13px,1.66cqw,30px)/1.25 DM, sans-serif;
+      transition:opacity ${fade}ms;
     }
-    .timeline > div:not(.show) { opacity:0; transform:translateY(5px); }
-    svg { width:1.25em; }
-    .action {
-      position:relative;
-      padding:.48em .85em;
+    /* Overlap the captions so the longest one always sets the height. */
+    .captions { display:grid; text-align:center; margin-bottom:1.8em; }
+    .caption { grid-area:1/1; align-self:center; color:var(--mint); font-size:1.34em; }
+    .caption strong { display:block; font-size:1.48em; color:white; letter-spacing:-.03em; }
+    .caption span { display:block; margin-top:.12em; }
+    .wave { position:relative; padding-block:calc(var(--tag) + .4em); }
+    canvas { display:block; width:100%; height:clamp(26px,4.1cqw,78px); }
+    .timer { margin-top:.35em; color:#a0afac; font:clamp(10px,1.2cqw,20px)/1.2 monospace; }
+    .tag {
+      display:grid;
+      place-items:center;
+      width:var(--tag);
+      height:var(--tag);
+      border:clamp(1px,.12cqw,2px) solid var(--mint);
+      border-radius:.37em;
+      color:var(--mint);
+      font-weight:700;
+      line-height:1;
+      transition:color .25s, background-color .25s, opacity .3s, transform .3s;
     }
-    .action + .action::before {
-      content:"";
-      position:absolute;
-      left:calc(1.475em - .5px);
-      top:-.35em;
-      height:.7em;
-      width:1px;
-      background:#396355;
+    .wave .tag { position:absolute; translate:-50% 0; }
+    .wave .tag:nth-of-type(odd) { top:0; }
+    .wave .tag:nth-of-type(even) { bottom:0; }
+    .tag.current, .current .tag { background:var(--mint); color:#061a15; }
+    .timeline { display:grid; row-gap:.63em; }
+    .action, .notice {
+      display:grid;
+      grid-template-columns:auto minmax(0,1fr) auto;
+      align-items:center;
+      column-gap:var(--gap);
     }
-    .action span { color:#b6c8c2; font-size:.92em; text-align:right; }
-    .action.booking span { color:var(--mint); }
+    .action strong { letter-spacing:-.02em; }
+    .result { text-align:right; font-size:.94em; }
+    .action:nth-child(3) .result, svg { color:var(--mint); }
     .notice {
-      margin-top:.55em;
-      padding:.55em .85em;
-      background:linear-gradient(115deg,#0c2119,#0c1914);
-      border:1px solid #29473d;
-      border-radius:.65em;
+      margin-left:calc(var(--tag) + var(--gap));
+      background:linear-gradient(110deg,#091711,#050c09);
+      border:1px solid #305445;
+      border-radius:.55em;
+      padding:.38em .7em;
+      column-gap:.75em;
     }
-    .notice small { margin-top:.15em; }
+    .notice div { padding-left:1em; border-left:1px solid #477566; font-size:.75em; font-weight:700; }
+    .notice small { display:block; font-size:.95em; font-weight:400; margin-top:.14em; }
+    svg { width:1.1em; }
+    .notice svg:last-child { stroke-width:3; }
+    .caption, .action, .notice { transition:opacity .3s, transform .3s; }
+    .caption:not(.current), .wave .tag:not(.show), .timeline > div:not(.show) {
+      opacity:0;
+      transform:translateY(4px);
+    }
+    .caption:not(.current) { transition-duration:.2s; }
+    .caption.current { transition-delay:.2s; }
     .reset { opacity:0; }
-    .restart * { transition:none; }
-    :host([paused]) * { transition:none; }
+    .restart *, :host([paused]) * { transition:none; }
     @container (max-width:820px) {
-      .demo { grid-template-columns:minmax(0,1fr); padding:24px var(--pad) var(--pad); gap:24px; }
-      .audio { margin:0; font-size:clamp(12px,3.1cqw,16px); }
-      li:nth-child(2) { --left:24%; --width:37%; }
-      li:nth-child(4) { --left:64%; --width:36%; text-align:right; }
-      .timer { font-size:clamp(9px,2.4cqw,12px); }
-      .timeline { width:min(100%,480px); justify-self:center; font-size:clamp(13px,3.6cqw,16px); }
+      .demo {
+        grid-template-columns:minmax(0,1fr);
+        gap:2.25em;
+        font-size:clamp(13px,3.52cqw,19px);
+      }
+      .timeline { width:min(100%,560px); padding-inline:2cqw; justify-self:center; row-gap:.82em; }
+      .captions { margin-bottom:1.3em; }
+      .caption { font-size:1.05em; }
+      .caption strong { font-size:1.4em; }
+      .notice div { font-size:max(11px,.75em); }
+    }
+    @container (max-width:365px) {
+      .demo { --gap:.55em; }
+      .timeline { padding-inline:0; }
+      .action { grid-template-columns:auto minmax(0,1fr) minmax(0,1fr); }
+      .notice { padding:.5em; column-gap:.5em; }
+      .notice div { padding-left:.55em; }
     }
     @media (prefers-reduced-motion:reduce) {
-      * { transition:none !important; }
+      *, .demo { transition:none !important; }
     }
   </style>`;
 
@@ -188,7 +183,8 @@ class VoicemailAgentsPanel extends HTMLElement {
     const canvas = this.shadowRoot.querySelector('canvas');
     const ctx = canvas.getContext('2d');
     const demo = this.shadowRoot.querySelector('.demo');
-    const labels = [...demo.querySelectorAll('li')];
+    const captions = demo.querySelectorAll('.caption');
+    const markers = demo.querySelectorAll('.wave .tag');
     const timer = demo.querySelector('.timer');
     const actions = demo.querySelectorAll('.action');
     const notices = demo.querySelectorAll('.notice');
@@ -201,26 +197,34 @@ class VoicemailAgentsPanel extends HTMLElement {
       const time = motion.matches ? cycle : elapsed % cycle;
       const stage = stages.findLastIndex(item => time >= item.at);
       if (stage !== active) {
-        actions.forEach((action, index) => action.classList.toggle('show', index <= stage));
-        notices[0].classList.toggle('show', stage >= 3);
+        actions.forEach((action, index) => {
+          captions[index].classList.toggle('current', index === stage);
+          markers[index].classList.toggle('current', index === stage);
+          markers[index].classList.toggle('show', index <= stage);
+          action.classList.toggle('current', index === stage);
+          action.classList.toggle('show', index <= stage);
+        });
         active = stage;
       }
-      notices[1].classList.toggle('show', time >= 11000);
-      demo.classList.toggle('reset', !motion.matches && time >= cycle - 350);
-      labels.forEach((label, index) => {
-        label.classList.toggle('lit', index <= stage && time >= firstMarker);
-      });
+      notices[0].classList.toggle('show', time >= 8450);
+      notices[1].classList.toggle('show', time >= 9250);
+      demo.classList.toggle('reset', !motion.matches && time >= cycle - fade);
+      demo.classList.toggle('restart', time < fade);
 
-      demo.classList.toggle('restart', time < 350);
-      // The final three seconds hold the completed call.
-      const playback = Math.min(time, waveformDuration);
+      // Finish the last bar before fading out so the endpoint is visible.
+      const playback = time >= waveformEnd ? cycle : time;
       const nextSecond = Math.floor(playback / 1000);
       if (nextSecond !== seconds) {
         seconds = nextSecond;
-        timer.textContent = formatTime(seconds) + ' / ' + durationLabel;
+        timer.textContent = formatTime(playback) + ' / ' + formatTime(cycle);
       }
 
-      const x = width * playback / waveformDuration;
+      const current = stages[stage];
+      const next = stages[stage + 1];
+      const start = Math.max(fade, current.at);
+      const fraction = Math.min(1, Math.max(0, time - start) / ((next?.at ?? waveformEnd) - start));
+      const position = current.position + ((next?.position ?? 100) - current.position) * fraction;
+      const x = width * position / 100 * Math.min(1, time / fade);
       if (x === lastX) return;
       lastX = x;
       ctx.clearRect(0, 0, width, height);
@@ -244,11 +248,6 @@ class VoicemailAgentsPanel extends HTMLElement {
       canvas.height = Math.round(height * ratio);
       ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
       lastX = -1;
-      labels.forEach((label, index) => {
-        const markerTime = Math.max(firstMarker, stages[index].at);
-        const offset = width * markerTime / waveformDuration - label.offsetLeft;
-        label.style.setProperty('--line', offset + 'px');
-      });
       bars = new Path2D();
       const count = Math.max(1, Math.min(180, Math.floor(width / 3.5)));
       const pitch = width / count;
